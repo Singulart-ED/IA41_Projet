@@ -107,14 +107,24 @@ class Game:
 
 	def start(self) :
 		if self.player1 is not None and self.player2 is not None :
-			while self.check_win_condition is False :
-				return True
+
+
+			while self.actual_number_of_pawns != 8 :
+
+				emplacement = self.ask_player_emplacement()
+				print(emplacement)
+
+				print(self.player1)
+
+				if self.actual_number_of_pawns >= 7 :
+					while self.check_win_condition is False :
+						return True
 
 				# Faire un system pour choisir sa couleur 
 				# Faire un system de tour par tour
 					# Joueur avec les pions noirs commence
 					# Faire placer les 4 pions de chaque joueur
-						# Demander à chaque joueur de placer un pion
+						# Demander à chaque joueur de placer un pion ok
 					# Faire déplacer les pions jusqu'à la victoire
 						# Demander à chaque joueur de placer un pion
 				
@@ -123,13 +133,16 @@ class Game:
 
 
 	def ask_player_emplacement(self) :
-
 		while True:
-			userInput = input()
-			if self.check_if_element_is_valid(int(userInput)) :
-				break
+			userInput = input('Entrez une case entre 1 et 25 : ')
+			try:
+				value = int(userInput)
+				if self.check_if_element_is_valid(value) :
+					break
+			except ValueError:
+				print("Case non valide")
+		return value
 
-		
 
 	def element_to_coordinates(self, element) :
 		match element:
@@ -530,4 +543,5 @@ print(game.check_win_condition(21))
 print(game.check_win_condition(16))
 game.show_board()
 
-game.ask_player_emplacement()
+# game.ask_player_emplacement()
+game.start()
