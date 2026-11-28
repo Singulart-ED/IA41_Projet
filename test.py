@@ -105,21 +105,51 @@ class Game:
 		else :
 			print("Nombre de joueur max atteint")
 
+# Faire une instance de player quand game est créé et demandé pour les 2 joueurs si J1 est un humain ou un bot et pareil pour J2
+# Du coup supprimer les if palyer is None
+
+# Si un joueur fais une erreur dans le placement d'un pion, ça passe à l'autre joueur
+	# -> Si la case est déjà prise, rejouer
+	# -> Si la valeur entrée n'est pas bonne, rejouer
+	# Faudrait que tant que la valeur n'est pas bonne on reste dans la fonction appellé et pas passer à la suivante
+
+
+# Joueur 1 pion noir
+# Joueur 2 pion rouge
+
+
+
 	def start(self) :
 		if self.player1 is not None and self.player2 is not None :
 
+			print("La partie commence !!")
 
 			while self.actual_number_of_pawns != 8 :
-
+				
+				print("Joueur 1")
 				emplacement = self.ask_player_emplacement()
 				print(emplacement)
-
 				print(self.player1)
+				self.player1.place_pawns(emplacement)
+
+				self.show_board()
 
 				if self.actual_number_of_pawns >= 7 :
-					while self.check_win_condition is False :
+					if self.check_win_condition is False :
 						return True
 
+				print("Joueur 2")
+				emplacement = self.ask_player_emplacement()
+				print(emplacement)
+				print(self.player2)
+				self.player2.place_pawns(emplacement)
+
+				if self.actual_number_of_pawns >= 7 :
+					if self.check_win_condition is False :
+						return True
+
+				self.show_board()
+				
 				# Faire un system pour choisir sa couleur 
 				# Faire un system de tour par tour
 					# Joueur avec les pions noirs commence
@@ -492,7 +522,6 @@ class Game:
 
 
 
-# Faire en sorte de pouvoir choisir la couleurs des pions
 class Player:
 
 	compteur_id = 0  
@@ -525,23 +554,23 @@ game.join_game(p1)
 game.join_game(p2)
 
 
-p1.place_pawns(1)
-p1.place_pawns(2)
-p1.place_pawns(6)
-p1.place_pawns(7)
+# p1.place_pawns(1)
+# p1.place_pawns(2)
+# p1.place_pawns(6)
+# p1.place_pawns(7)
 
 
-p2.place_pawns(11)
-p2.place_pawns(12)
-p2.place_pawns(16)
-p2.place_pawns(17)
+# p2.place_pawns(11)
+# p2.place_pawns(12)
+# p2.place_pawns(16)
+# p2.place_pawns(17)
 
-# print(game.check_win_condition(0) #bug
-print(game.check_win_condition(1))
-print(game.check_win_condition(25))
-print(game.check_win_condition(21))
-print(game.check_win_condition(16))
-game.show_board()
+# # print(game.check_win_condition(0) #bug
+# print(game.check_win_condition(1))
+# print(game.check_win_condition(25))
+# print(game.check_win_condition(21))
+# print(game.check_win_condition(16))
+# game.show_board()
 
 # game.ask_player_emplacement()
 game.start()
