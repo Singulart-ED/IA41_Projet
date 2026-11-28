@@ -113,49 +113,95 @@ class Game:
 	# -> Si la valeur entrée n'est pas bonne, rejouer
 	# Faudrait que tant que la valeur n'est pas bonne on reste dans la fonction appellé et pas passer à la suivante
 
-# Faire une méthode pour vérifier si un coup est valide pour toutes mes autres méthodes et qui boucle tant que la valeur n'est pas bonne
 # Ma méthode pour vérifier une condition de victoire n'est pas bonne
 
 
 	def start(self) :
-		# if self.player1 is not None and self.player2 is not None :
 
-			print("La partie commence !!")
+		print("La partie commence !!")
 
-			while self.actual_number_of_pawns != 8 :
-				
+		last_move = 0
+
+		while self.actual_number_of_pawns != 8 :
+
+
+			# Joueur 1
+			while True :
 				print("Joueur 1")
 				emplacement = self.ask_player_emplacement()
-				print(emplacement)
-				print(self.player1)
-				self.player1.place_pawns(emplacement)
 
-				self.show_board()
+				if self.check_if_empty(emplacement) :
+					self.player1.place_pawns(emplacement)
+					self.actual_number_of_pawns+=1
+					last_move = emplacement
+					break
 
-				if self.actual_number_of_pawns >= 7 :
-					if self.check_win_condition is False :
-						return True
+			self.show_board()
 
+			if self.actual_number_of_pawns >= 7 :
+				if self.check_win_condition(last_move) is True :
+					print("Joueur 1")
+					print("GAGNÉ !!!!!!!!!!!!!")
+					return True
+
+			# Joueur 2
+			while True :
 				print("Joueur 2")
 				emplacement = self.ask_player_emplacement()
-				print(emplacement)
-				print(self.player2)
-				self.player2.place_pawns(emplacement)
 
-				if self.actual_number_of_pawns >= 7 :
-					if self.check_win_condition is False :
-						return True
+				if self.check_if_empty(emplacement) :
+					self.player2.place_pawns(emplacement)
+					self.actual_number_of_pawns+=1
+					last_move = emplacement
+					break
 
-				self.show_board()
-				
-				# Faire un system pour choisir sa couleur 
-				# Faire un system de tour par tour
-					# Joueur avec les pions noirs commence
-					# Faire placer les 4 pions de chaque joueur
-						# Demander à chaque joueur de placer un pion ok
-					# Faire déplacer les pions jusqu'à la victoire
-						# Demander à chaque joueur de placer un pion
-				
+			self.show_board()
+
+			if self.actual_number_of_pawns >= 7 :
+				if self.check_win_condition(last_move) is True :
+					print("Joueur 2")
+					print("GAGNÉ !!!!!!!!!!!!!")
+					return True
+
+		
+		while True :
+
+			# Joueur 1
+			while True :
+				print("Joueur 1")
+				from_element = self.ask_player_emplacement()
+				to_element = self.ask_player_emplacement()
+
+				if self.check_if_empty(emplacement) :
+					self.player1.move_pawns(emplacement)
+					last_move = emplacement
+					break
+
+			self.show_board()
+
+			if self.check_win_condition(last_move) is True :
+				print("Joueur 1")
+				print("GAGNÉ !!!!!!!!!!!!!")
+				return True
+
+			# # Joueur 2
+			# while True :
+			# 	print("Joueur 2")
+			# 	emplacement = self.ask_player_emplacement()
+
+			# 	if self.check_if_empty(emplacement) :
+			# 		self.player2.move_pawns(emplacement)
+			# 		last_move = emplacement
+			# 		break
+
+			# self.show_board()
+
+			# if self.check_win_condition(last_move) is True :
+			# 	print("Joueur 2")
+			# 	print("GAGNÉ !!!!!!!!!!!!!")
+			# 	return True
+			
+			
  
 
 
