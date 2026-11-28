@@ -166,16 +166,30 @@ class Game:
 		
 		while True :
 
+			from_element = 0
+			to_element = 0
+
 			# Joueur 1
 			while True :
 				print("Joueur 1")
+				print("From")
+
 				from_element = self.ask_player_emplacement()
+
+				if (self.check_if_empty(from_element) and self.check_own_pawn(from_element, self.player1.id)) :
+					break
+			
+			while True :
+				print("Joueur 1")
+				print("To")
+
 				to_element = self.ask_player_emplacement()
 
-				if self.check_if_empty(emplacement) :
-					self.player1.move_pawns(emplacement)
-					last_move = emplacement
+				if self.check_if_empty(to_element) :
+					last_move = to_element
 					break
+
+			self.player1.move_pawns(from_element,to_element)
 
 			self.show_board()
 
@@ -202,8 +216,12 @@ class Game:
 			# 	return True
 			
 			
- 
-
+	def check_own_pawn(self,from_element,id) :
+		x,y = self.element_to_coordinates(from_element)
+		if self.gameBoard[x][y] == id :
+			return True
+		else :
+			return False
 
 	def ask_player_emplacement(self) :
 		while True:
