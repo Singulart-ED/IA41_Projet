@@ -81,6 +81,17 @@ import time
 
 
 
+
+		# 	(self.gameBoard[x][y+1] == 0 and 0 <= x <= 4 and 0 <= y+1 <= 4) or # à droite 
+		# 	(self.gameBoard[x][y-1] == 0 and 0 <= x <= 4 and 0 <= y-1 <= 4) or # à gauche
+		# 	(self.gameBoard[x+1][y] == 0 and 0 <= x+1 <= 4 and 0 <= y <= 4) or # en haut 
+		# 	(self.gameBoard[x-1][y] == 0 and 0 <= x-1 <= 4 and 0 <= y <= 4) or # en bas
+		# 	(self.gameBoard[x+1][y+1] == 0 and 0 <= x+1 <= 4 and 0 <= y+1 <= 4) or # en haut à droite 
+		# 	(self.gameBoard[x+1][y-1] == 0 and 0 <= x+1 <= 4 and 0 <= y-1 <= 4) or # en haut à gauche 
+		# 	(self.gameBoard[x-1][y+1] == 0 and 0 <= x-1 <= 4 and 0 <= y+1 <= 4) or # en bas à droite
+		# 	(self.gameBoard[x-1][y-1] == 0 and 0 <= x-1 <= 4 and 0 <= y-1 <= 4) # en bas à gauche 
+		# ) :
+
 # Partie test 
 
 ########################################################################
@@ -104,18 +115,6 @@ class Game:
                 [0, 0, 0, 0, 0], 
                 [0, 0, 0, 0, 0], 
                 [0, 0, 0, 0, 0]])
-
-
-
-
-# Si un joueur fais une erreur dans le placement d'un pion, ça passe à l'autre joueur
-	# -> Si la case est déjà prise, rejouer
-	# -> Si la valeur entrée n'est pas bonne, rejouer
-	# Faudrait que tant que la valeur n'est pas bonne on reste dans la fonction appellé et pas passer à la suivante
-
-# Ma méthode pour vérifier une condition de victoire n'est pas bonne
-
-# Faire une méthode pour vérifier si un pion peut bouger ou si il est coincé par d'autre pions
 
 
 	def start(self) :
@@ -180,7 +179,7 @@ class Game:
 
 				from_element = self.ask_player_emplacement()
 
-				if self.check_own_pawn(from_element, self.player1.id) :
+				if self.check_own_pawn(from_element, self.player1.id) and self.check_if_pawn_can_move(from_element) :
 					break
 			
 			while True :
@@ -214,7 +213,7 @@ class Game:
 
 				from_element = self.ask_player_emplacement()
 
-				if self.check_own_pawn(from_element, self.player2.id) :
+				if self.check_own_pawn(from_element, self.player2.id) and self.check_if_pawn_can_move(from_element) :
 					break
 			
 			while True :
@@ -239,9 +238,53 @@ class Game:
 
 
 
+	def check_if_pawn_can_move(self,element) :
 
+		x,y = self.element_to_coordinates(element)
+
+		if 0 <= x <= 4 and 0 <= y+1 <= 4 :
+			if (self.gameBoard[x][y+1] == 0) :
+				# print(x, y+1)
+				return True
+		
+		if 0 <= x <= 4 and 0 <= y-1 <= 4 :
+			if (self.gameBoard[x][y-1] == 0) :
+				# print(x, y-1)
+				return True
+
+		if 0 <= x+1 <= 4 and 0 <= y <= 4 :
+			if (self.gameBoard[x+1][y] == 0) :
+				# print(x+1, y)
+				return True
+
+		if 0 <= x-1 <= 4 and 0 <= y <= 4 :
+			if (self.gameBoard[x-1][y] == 0) :
+				# print(x-1, y)
+				return True
+
+		if 0 <= x+1 <= 4 and 0 <= y+1 <= 4 :
+			if (self.gameBoard[x+1][y+1] == 0) :
+				# print(x+1, y+1)
+				return True
 			
-			
+		if 0 <= x+1 <= 4 and 0 <= y-1 <= 4 :
+			if (self.gameBoard[x+1][y-1] == 0) :
+				# print(x+1, y-1)
+				return True
+		
+		if 0 <= x-1 <= 4 and 0 <= y+1 <= 4 :
+			if (self.gameBoard[x-1][y+1] == 0) :
+				# print(x-1, y+1)
+				return True
+		
+		if 0 <= x-1 <= 4 and 0 <= y-1 <= 4 :
+			if (self.gameBoard[x-1][y-1] == 0) :
+				# print(x-1, y-1)
+				return True
+
+		print("Pion non déplaçable")
+		return False
+
 	def check_own_pawn(self,element,id) :
 		x,y = self.element_to_coordinates(element)
 		if self.gameBoard[x][y] == id :
