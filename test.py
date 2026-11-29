@@ -115,6 +115,8 @@ class Game:
 
 # Ma méthode pour vérifier une condition de victoire n'est pas bonne
 
+# Faire une méthode pour vérifier si un pion peut bouger ou si il est coincé par d'autre pions
+
 
 	def start(self) :
 
@@ -122,6 +124,7 @@ class Game:
 
 		last_move = 0
 
+		# Place les 4 pions de chaque joueur
 		while self.actual_number_of_pawns != 8 :
 
 
@@ -164,6 +167,7 @@ class Game:
 					return True
 
 		
+		# Une fois que les 8 pions ont été placés
 		while True :
 
 			from_element = 0
@@ -176,7 +180,7 @@ class Game:
 
 				from_element = self.ask_player_emplacement()
 
-				if (self.check_if_empty(from_element) and self.check_own_pawn(from_element, self.player1.id)) :
+				if self.check_own_pawn(from_element, self.player1.id) :
 					break
 			
 			while True :
@@ -185,7 +189,7 @@ class Game:
 
 				to_element = self.ask_player_emplacement()
 
-				if self.check_if_empty(to_element) :
+				if self.check_if_empty(to_element) and self.check_if_move_is_valid(from_element, to_element) :
 					last_move = to_element
 					break
 
@@ -198,26 +202,48 @@ class Game:
 				print("GAGNÉ !!!!!!!!!!!!!")
 				return True
 
-			# # Joueur 2
-			# while True :
-			# 	print("Joueur 2")
-			# 	emplacement = self.ask_player_emplacement()
 
-			# 	if self.check_if_empty(emplacement) :
-			# 		self.player2.move_pawns(emplacement)
-			# 		last_move = emplacement
-			# 		break
 
-			# self.show_board()
+			# Joueur 2
+			from_element = 0
+			to_element = 0
 
-			# if self.check_win_condition(last_move) is True :
-			# 	print("Joueur 2")
-			# 	print("GAGNÉ !!!!!!!!!!!!!")
-			# 	return True
+			while True :
+				print("Joueur 2")
+				print("From")
+
+				from_element = self.ask_player_emplacement()
+
+				if self.check_own_pawn(from_element, self.player2.id) :
+					break
+			
+			while True :
+				print("Joueur 2")
+				print("To")
+
+				to_element = self.ask_player_emplacement()
+
+				if self.check_if_empty(to_element) and self.check_if_move_is_valid(from_element, to_element) :
+					last_move = to_element
+					break
+
+			self.player2.move_pawns(from_element,to_element)
+
+			self.show_board()
+
+			if self.check_win_condition(last_move) is True :
+				print("Joueur 2")
+				print("GAGNÉ !!!!!!!!!!!!!")
+				return True
+
+
+
+
+
 			
 			
-	def check_own_pawn(self,from_element,id) :
-		x,y = self.element_to_coordinates(from_element)
+	def check_own_pawn(self,element,id) :
+		x,y = self.element_to_coordinates(element)
 		if self.gameBoard[x][y] == id :
 			return True
 		else :
