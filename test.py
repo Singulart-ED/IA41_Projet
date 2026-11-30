@@ -140,6 +140,7 @@ class Game:
 
 			self.show_board()
 
+
 			if self.actual_number_of_pawns >= 7 :
 				if self.check_win_condition(last_move) is True :
 					print("Joueur 1")
@@ -165,7 +166,11 @@ class Game:
 					print("GAGNÉ !!!!!!!!!!!!!")
 					return True
 
-		
+
+
+		self.location_of_all_pawns_of_a_player(self.player1.id)
+		self.location_of_all_pawns_of_a_player(self.player2.id)
+
 		# Une fois que les 8 pions ont été placés
 		while True :
 
@@ -356,6 +361,60 @@ class Game:
 				return 4,3
 			case 25 :
 				return 4,4
+
+	
+	def coordinates_to_element(self, element) :
+		match element:
+			case (0,0) :
+				return 1
+			case (0,1) :
+				return 2 
+			case (0,2):
+				return 3
+			case (0, 3):
+				return 4
+			case (0, 4):
+				return 5
+			case (1, 0):
+				return 6
+			case (1, 1):
+				return 7
+			case (1, 2):
+				return 8
+			case (1, 3):
+				return 9
+			case (1, 4):
+				return 10
+			case (2, 0):
+				return 11
+			case (2, 1):
+				return 12
+			case (2, 2):
+				return 13
+			case (2, 3):
+				return 14
+			case (2, 4):
+				return 15
+			case (3, 0):
+				return 16
+			case (3, 1):
+				return 17
+			case (3, 2):
+				return 18
+			case (3, 3):
+				return 19
+			case (3, 4):
+				return 20
+			case (4, 0):
+				return 21
+			case (4, 1):
+				return 22
+			case (4, 2):
+				return 23
+			case (4, 3):
+				return 24
+			case (4, 4):
+				return 25
 
 		
 	def show_board(self):
@@ -646,6 +705,84 @@ class Game:
 		return self.gameBoard[x][y]
 
 
+	# # Retourne les prochains états possibles
+	# def next_state(self, id):
+
+	# 	# prendre l'emplacement de tous les pions d'un joueur en fonction de l'id
+	# 	self.gameBoard[][]
+
+
+
+	# 	# Pour chaque emplacement ajouter au tableau des nextState
+
+
+	# 	# self.next_state_for_a_pawn()
+
+	# 	print("Hello")
+
+
+	def location_of_all_pawns_of_a_player(self, id):
+		arrayOfLocation = np.empty((0), dtype='int16')
+
+		for x in range(self.gameBoard.shape[0]):
+			for y in range(self.gameBoard.shape[1]):
+				print(self.gameBoard[x, y])
+				if self.gameBoard[x, y] == id :
+					arrayOfLocation  = np.append(arrayOfLocation, self.coordinates_to_element([x, y]))
+
+		return arrayOfLocation
+
+
+
+	# Prend un emplacement et retour un tableau avec [emplacement, possible déplacement]
+	def next_state_for_a_pawn(self, element):
+
+		arrayOfNextState = np.empty((0, 2), dtype='int16')
+
+		x,y = self.element_to_coordinates(element)
+
+		if 0 <= x <= 4 and 0 <= y+1 <= 4 :
+			if (self.gameBoard[x][y+1] == 0) :
+				arrayOfNextState = np.append(arrayOfNextState, [[element, self.coordinates_to_element([x, y + 1])]], axis=0)
+				# print(x, y+1)
+		
+		if 0 <= x <= 4 and 0 <= y-1 <= 4 :
+			if (self.gameBoard[x][y-1] == 0) :
+				arrayOfNextState = np.append(arrayOfNextState, [[element, self.coordinates_to_element([x, y - 1])]], axis=0)
+				# print(x, y-1)
+
+		if 0 <= x+1 <= 4 and 0 <= y <= 4 :
+			if (self.gameBoard[x+1][y] == 0) :
+				arrayOfNextState = np.append(arrayOfNextState, [[element, self.coordinates_to_element([x + 1, y])]], axis=0)
+				# print(x+1, y)
+
+		if 0 <= x-1 <= 4 and 0 <= y <= 4 :
+			if (self.gameBoard[x-1][y] == 0) :
+				arrayOfNextState = np.append(arrayOfNextState, [[element, self.coordinates_to_element([x - 1, y])]], axis=0)
+				# print(x-1, y)
+
+		if 0 <= x+1 <= 4 and 0 <= y+1 <= 4 :
+			if (self.gameBoard[x+1][y+1] == 0) :
+				arrayOfNextState = np.append(arrayOfNextState, [[element, self.coordinates_to_element([x + 1, y + 1])]], axis=0)
+				# print(x+1, y+1)
+			
+		if 0 <= x+1 <= 4 and 0 <= y-1 <= 4 :
+			if (self.gameBoard[x+1][y-1] == 0) :
+				arrayOfNextState = np.append(arrayOfNextState, [[element, self.coordinates_to_element([x + 1, y - 1])]], axis=0)
+				# print(x+1, y-1)
+		
+		if 0 <= x-1 <= 4 and 0 <= y+1 <= 4 :
+			if (self.gameBoard[x-1][y+1] == 0) :
+				arrayOfNextState = np.append(arrayOfNextState, [[element, self.coordinates_to_element([x - 1, y + 1])]], axis=0)
+				# print(x-1, y+1)
+		
+		if 0 <= x-1 <= 4 and 0 <= y-1 <= 4 :
+			if (self.gameBoard[x-1][y-1] == 0) :
+				arrayOfNextState = np.append(arrayOfNextState, [[element, self.coordinates_to_element([x - 1, y - 1])]], axis=0)
+				# print(x-1, y-1)
+		return arrayOfNextState
+
+			
 
 # Quand je serai sur la partie IA, mettre une méthode qui demande si le joueur est une IA ou un Joueur
 # Si la réponse est IA, demander le niveau de difficulté
@@ -663,12 +800,24 @@ class Player:
 	def move_pawns(self, from_element, to_element):
 		game.move_pawns(from_element, to_element, self.id)
 
+class AI(Player):
+	
+	def __init__(self):
+		super().__init__()
+		
 
-	# __str__ is a special method that controls what is returned when the object is printed
-	# def __str__(self):
-    # 	return f"{self.name} ({self.age})"
+
+
+
+
+# p1 = Player()
+# print(p1.id)
+# ai1 = AI()
+# print(ai1.id)
 
 
 game = Game()
-game.show_board()
+
+print(game.coordinates_to_element([0,1]))
+# game.show_board()
 game.start()
