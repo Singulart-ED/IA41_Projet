@@ -168,8 +168,7 @@ class Game:
 
 
 
-		self.location_of_all_pawns_of_a_player(self.player1.id)
-		self.location_of_all_pawns_of_a_player(self.player2.id)
+		self.next_state(self.player1.id)
 
 		# Une fois que les 8 pions ont été placés
 		while True :
@@ -705,20 +704,23 @@ class Game:
 		return self.gameBoard[x][y]
 
 
-	# # Retourne les prochains états possibles
-	# def next_state(self, id):
+	# Retourne les prochains états possibles
+	def next_state(self, id):
+		
+		arrayOfNextStates = np.empty((0,2), dtype='int16')
 
-	# 	# prendre l'emplacement de tous les pions d'un joueur en fonction de l'id
-	# 	self.gameBoard[][]
+		# prendre l'emplacement de tous les pions d'un joueur en fonction de l'id
+		# Pour chaque emplacement ajouter au tableau des nextState
+
+		for x in self.location_of_all_pawns_of_a_player(id) :
+			# print(x)
+			for state in self.next_state_for_a_pawn(x):
+				# print(state)
+				arrayOfNextStates = np.append(arrayOfNextStates, [state], axis=0)
+		print(arrayOfNextStates)
 
 
 
-	# 	# Pour chaque emplacement ajouter au tableau des nextState
-
-
-	# 	# self.next_state_for_a_pawn()
-
-	# 	print("Hello")
 
 
 	def location_of_all_pawns_of_a_player(self, id):
@@ -726,9 +728,8 @@ class Game:
 
 		for x in range(self.gameBoard.shape[0]):
 			for y in range(self.gameBoard.shape[1]):
-				print(self.gameBoard[x, y])
 				if self.gameBoard[x, y] == id :
-					arrayOfLocation  = np.append(arrayOfLocation, self.coordinates_to_element([x, y]))
+					arrayOfLocation = np.append(arrayOfLocation, self.coordinates_to_element([x, y]))
 
 		return arrayOfLocation
 
