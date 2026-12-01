@@ -122,19 +122,21 @@ class Game:
 
 		print("La partie commence !!")
 
-		print(isinstance(self.player1, AI))
-		print(isinstance(self.player2, AI))
+		# print(isinstance(self.player1, AI))
+		# print(isinstance(self.player2, AI))
 		
 		last_move = 0
 
 		# Place les 4 pions de chaque joueur
 
+
 		while self.actual_number_of_pawns != 8 :
+
+			self.show_board()
 		
 			self.move+=1
 			print(f"Move : {self.move}")
 			
-			self.show_board()
 			# Joueur 1
 			print("Joueur 1")
 
@@ -154,20 +156,22 @@ class Game:
 						last_move = emplacement
 						break
 
-			self.show_board()
 
 
 			if self.actual_number_of_pawns >= 7 :
 				if self.check_win_condition(last_move) is True :
+					print(f"Move : {self.move}")
+					self.show_board()
 					print("Joueur 1")
 					print("GAGNÉ !!!!!!!!!!!!!")
 					return True
 
-			self.move+=1
-			print(f"Move : {self.move}")
+			
 
 
 			self.show_board()
+			self.move+=1
+			print(f"Move : {self.move}")
 			# Joueur 2
 			print("Joueur 2")
 
@@ -186,15 +190,19 @@ class Game:
 						last_move = emplacement
 						break
 
-			self.show_board()
 
 			if self.actual_number_of_pawns >= 7 :
 				if self.check_win_condition(last_move) is True :
+					print(f"Move : {self.move}")
+					self.show_board()
 					print("Joueur 2")
 					print("GAGNÉ !!!!!!!!!!!!!")
 					return True
 
 
+		self.show_board()
+
+		print("Tous les pions ont été placés")
 
 		# Une fois que les 8 pions ont été placés
 
@@ -215,9 +223,6 @@ class Game:
 
 			if isinstance(self.player1, AI) :
 				emplacement = self.next_state_british_museum(self.player1.id)
-				print(emplacement)
-				print(emplacement[0])
-				print(emplacement[1])
 
 				from_element = int(emplacement[0])
 				to_element = int(emplacement[1])
@@ -269,9 +274,6 @@ class Game:
 
 			if isinstance(self.player2, AI) :
 				emplacement = self.next_state_british_museum(self.player2.id)
-				print(emplacement)
-				print(emplacement[0])
-				print(emplacement[1])
 
 				from_element = int(emplacement[0])
 				to_element = int(emplacement[1])
@@ -894,15 +896,6 @@ class AI(Player):
 	def __init__(self):
 		super().__init__()
 		
-
-
-
-
-
-# p1 = Player()
-# print(p1.id)
-# ai1 = AI()
-# print(ai1.id)
 
 
 game = Game()
