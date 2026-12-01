@@ -106,7 +106,7 @@ class Game:
 		self.player1 = Player()
 		self.player1_color = "black"
 		self.player1_number_of_pawns_placed = 0
-		self.player2 = Player()
+		self.player2 = AI()
 		self.player2_color = "red"
 		self.player2_number_of_pawns_placed = 0
 		self.max_number_of_pawns_per_player = 4
@@ -122,25 +122,37 @@ class Game:
 
 		print("La partie commence !!")
 
-	
+		print(isinstance(self.player1, AI))
+		print(isinstance(self.player2, AI))
 		
 		last_move = 0
 
 		# Place les 4 pions de chaque joueur
+
 		while self.actual_number_of_pawns != 8 :
+		
 			self.move+=1
 			print(f"Move : {self.move}")
-
+			
+			self.show_board()
 			# Joueur 1
-			while True :
-				print("Joueur 1")
-				emplacement = self.ask_player_emplacement()
+			print("Joueur 1")
 
-				if self.check_if_empty(emplacement) :
-					self.player1.place_pawns(emplacement)
-					self.actual_number_of_pawns+=1
-					last_move = emplacement
-					break
+			if isinstance(self.player1, AI) :
+				emplacement = int(self.next_state_british_museum(self.player1.id))
+				self.player1.place_pawns(emplacement)
+				self.actual_number_of_pawns+=1
+				last_move = emplacement
+
+			else :
+				while True :
+					emplacement = self.ask_player_emplacement()
+
+					if self.check_if_empty(emplacement) :
+						self.player1.place_pawns(emplacement)
+						self.actual_number_of_pawns+=1
+						last_move = emplacement
+						break
 
 			self.show_board()
 
@@ -154,16 +166,25 @@ class Game:
 			self.move+=1
 			print(f"Move : {self.move}")
 
-			# Joueur 2
-			while True :
-				print("Joueur 2")
-				emplacement = self.ask_player_emplacement()
 
-				if self.check_if_empty(emplacement) :
-					self.player2.place_pawns(emplacement)
-					self.actual_number_of_pawns+=1
-					last_move = emplacement
-					break
+			self.show_board()
+			# Joueur 2
+			print("Joueur 2")
+
+			if isinstance(self.player2, AI) :
+				emplacement = int(self.next_state_british_museum(self.player2.id))
+				self.player2.place_pawns(emplacement)
+				self.actual_number_of_pawns+=1
+				last_move = emplacement
+			else : 
+				while True :
+					emplacement = self.ask_player_emplacement()
+
+					if self.check_if_empty(emplacement) :
+						self.player2.place_pawns(emplacement)
+						self.actual_number_of_pawns+=1
+						last_move = emplacement
+						break
 
 			self.show_board()
 
@@ -173,9 +194,6 @@ class Game:
 					print("GAGNÉ !!!!!!!!!!!!!")
 					return True
 
-
-	
-		self.next_state(self.player1.id)
 
 
 		# Une fois que les 8 pions ont été placés
@@ -717,23 +735,18 @@ class Game:
 
 
 
-
-
-
-
-
 	# Retourne les prochains états possibles
 	# prendre l'emplacement de tous les pions d'un joueur en fonction de l'id
 	# Pour chaque emplacement ajouter au tableau des nextState
-	def next_state(self, id):
+	def next_state_british_museum(self, id):
 
 		# Placement des pions
-		# Renvoie toutes les cases vides
+		# Renvoie une valeur choisie au hasard parmi toutes les cases vides
 		if self.actual_number_of_pawns != 8 :
-			return self.all_empty_placement()
-
+			arrayOfEmptyPlacement = self.all_empty_placement()
+			return np.random.choice(arrayOfEmptyPlacement)
 		# Déplacement des pions
-		# Renvoie tous les déplacement possibles
+		# Renvoie une valeur choisie au hasard parmi tous les déplacement possibles
 		else :
 			arrayOfNextStates = np.empty((0,2), dtype='int16')
 
@@ -741,7 +754,7 @@ class Game:
 				for state in self.next_state_for_a_pawn(x):
 					arrayOfNextStates = np.append(arrayOfNextStates, [state], axis=0)
 			print(arrayOfNextStates)
-			return arrayOfNextStates
+			return np.random.choice(arrayOfNextStates)
 
 
 	def all_empty_placement(self):
@@ -749,7 +762,6 @@ class Game:
 
 		for x in range(self.gameBoard.shape[0]):
 			for y in range(self.gameBoard.shape[1]):
-				print(f" x : {x}, y : {y}")
 				if self.gameBoard[x, y] == 0 :
 					arrayOfEmptyPlacement = np.append(arrayOfEmptyPlacement, self.coordinates_to_element([x, y]))
 		return arrayOfEmptyPlacement
@@ -851,7 +863,4 @@ class AI(Player):
 
 
 game = Game()
-
-print(game.coordinates_to_element([0,1]))
-# game.show_board()
 game.start()
