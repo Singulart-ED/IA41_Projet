@@ -110,6 +110,7 @@ class Game:
 		self.player2_color = "red"
 		self.player2_number_of_pawns_placed = 0
 		self.max_number_of_pawns_per_player = 4
+		self.move = 0
 		self.gameBoard = np.array([[0, 0, 0, 0, 0], 
                 [0, 0, 0, 0, 0], 
                 [0, 0, 0, 0, 0], 
@@ -121,11 +122,14 @@ class Game:
 
 		print("La partie commence !!")
 
+	
+		
 		last_move = 0
 
 		# Place les 4 pions de chaque joueur
 		while self.actual_number_of_pawns != 8 :
-
+			self.move+=1
+			print(f"Move : {self.move}")
 
 			# Joueur 1
 			while True :
@@ -147,6 +151,9 @@ class Game:
 					print("GAGNÉ !!!!!!!!!!!!!")
 					return True
 
+			self.move+=1
+			print(f"Move : {self.move}")
+
 			# Joueur 2
 			while True :
 				print("Joueur 2")
@@ -167,11 +174,15 @@ class Game:
 					return True
 
 
-
+	
 		self.next_state(self.player1.id)
+
 
 		# Une fois que les 8 pions ont été placés
 		while True :
+
+			self.move+=1
+			print(f"Move : {self.move}")
 
 			from_element = 0
 			to_element = 0
@@ -205,7 +216,8 @@ class Game:
 				print("GAGNÉ !!!!!!!!!!!!!")
 				return True
 
-
+			self.move+=1
+			print(f"Move : {self.move}")
 
 			# Joueur 2
 			from_element = 0
@@ -704,22 +716,43 @@ class Game:
 		return self.gameBoard[x][y]
 
 
+
+
+
+
+
+
 	# Retourne les prochains états possibles
+	# prendre l'emplacement de tous les pions d'un joueur en fonction de l'id
+	# Pour chaque emplacement ajouter au tableau des nextState
 	def next_state(self, id):
-		
-		arrayOfNextStates = np.empty((0,2), dtype='int16')
 
-		# prendre l'emplacement de tous les pions d'un joueur en fonction de l'id
-		# Pour chaque emplacement ajouter au tableau des nextState
+		# Placement des pions
+		# Renvoie toutes les cases vides
+		if self.actual_number_of_pawns != 8 :
+			return self.all_empty_placement()
 
-		for x in self.location_of_all_pawns_of_a_player(id) :
-			# print(x)
-			for state in self.next_state_for_a_pawn(x):
-				# print(state)
-				arrayOfNextStates = np.append(arrayOfNextStates, [state], axis=0)
-		print(arrayOfNextStates)
+		# Déplacement des pions
+		# Renvoie tous les déplacement possibles
+		else :
+			arrayOfNextStates = np.empty((0,2), dtype='int16')
+
+			for x in self.location_of_all_pawns_of_a_player(id) :
+				for state in self.next_state_for_a_pawn(x):
+					arrayOfNextStates = np.append(arrayOfNextStates, [state], axis=0)
+			print(arrayOfNextStates)
+			return arrayOfNextStates
 
 
+	def all_empty_placement(self):
+		arrayOfEmptyPlacement = np.empty((0), dtype='int16')
+
+		for x in range(self.gameBoard.shape[0]):
+			for y in range(self.gameBoard.shape[1]):
+				print(f" x : {x}, y : {y}")
+				if self.gameBoard[x, y] == 0 :
+					arrayOfEmptyPlacement = np.append(arrayOfEmptyPlacement, self.coordinates_to_element([x, y]))
+		return arrayOfEmptyPlacement
 
 
 
