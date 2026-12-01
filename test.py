@@ -103,7 +103,7 @@ class Game:
 	def __init__(self):
 		self.max_number_of_pawns = 8
 		self.actual_number_of_pawns = 0
-		self.player1 = Player()
+		self.player1 = AI() # AI() ou Player()
 		self.player1_color = "black"
 		self.player1_number_of_pawns_placed = 0
 		self.player2 = AI()
@@ -197,6 +197,9 @@ class Game:
 
 
 		# Une fois que les 8 pions ont été placés
+
+		# Mettre  Pour les IA les checks pour vérifier que leurs mouves sont valides !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
 		while True :
 
 			self.move+=1
@@ -205,66 +208,103 @@ class Game:
 			from_element = 0
 			to_element = 0
 
+
+			self.show_board()
 			# Joueur 1
-			while True :
-				print("Joueur 1")
-				print("From")
+			print("Joueur 1")
 
-				from_element = self.ask_player_emplacement()
+			if isinstance(self.player1, AI) :
+				emplacement = self.next_state_british_museum(self.player1.id)
+				print(emplacement)
+				print(emplacement[0])
+				print(emplacement[1])
 
-				if self.check_own_pawn(from_element, self.player1.id) and self.check_if_pawn_can_move(from_element) :
-					break
+				from_element = int(emplacement[0])
+				to_element = int(emplacement[1])
+
+				print(f"From : {from_element}, To : {to_element}")
 			
-			while True :
-				print("Joueur 1")
-				print("To")
+				last_move = to_element
 
-				to_element = self.ask_player_emplacement()
+			else :
+				while True :
+					print("From")
 
-				if self.check_if_empty(to_element) and self.check_if_move_is_valid(from_element, to_element) :
-					last_move = to_element
-					break
+					from_element = self.ask_player_emplacement()
+
+					if self.check_own_pawn(from_element, self.player1.id) and self.check_if_pawn_can_move(from_element) :
+						break
+				
+				while True :
+					print("Joueur 1")
+					print("To")
+
+					to_element = self.ask_player_emplacement()
+
+					if self.check_if_empty(to_element) and self.check_if_move_is_valid(from_element, to_element) :
+						last_move = to_element
+						break
 
 			self.player1.move_pawns(from_element,to_element)
 
-			self.show_board()
-
 			if self.check_win_condition(last_move) is True :
+				print(f"Move : {self.move}")
+				self.show_board()
 				print("Joueur 1")
 				print("GAGNÉ !!!!!!!!!!!!!")
 				return True
 
+
+			
+
 			self.move+=1
 			print(f"Move : {self.move}")
 
-			# Joueur 2
 			from_element = 0
 			to_element = 0
 
-			while True :
-				print("Joueur 2")
-				print("From")
+			self.show_board()
+			# Joueur 1
+			print("Joueur 2")
 
-				from_element = self.ask_player_emplacement()
+			if isinstance(self.player2, AI) :
+				emplacement = self.next_state_british_museum(self.player2.id)
+				print(emplacement)
+				print(emplacement[0])
+				print(emplacement[1])
 
-				if self.check_own_pawn(from_element, self.player2.id) and self.check_if_pawn_can_move(from_element) :
-					break
+				from_element = int(emplacement[0])
+				to_element = int(emplacement[1])
+
+				print(f"From : {from_element}, To : {to_element}")
 			
-			while True :
-				print("Joueur 2")
-				print("To")
+				last_move = to_element
 
-				to_element = self.ask_player_emplacement()
+			else :
+				while True :
+					print("From")
 
-				if self.check_if_empty(to_element) and self.check_if_move_is_valid(from_element, to_element) :
-					last_move = to_element
-					break
+					from_element = self.ask_player_emplacement()
+
+					if self.check_own_pawn(from_element, self.player2.id) and self.check_if_pawn_can_move(from_element) :
+						break
+				
+				while True :
+					print("Joueur 2")
+					print("To")
+
+					to_element = self.ask_player_emplacement()
+
+					if self.check_if_empty(to_element) and self.check_if_move_is_valid(from_element, to_element) :
+						last_move = to_element
+						break
 
 			self.player2.move_pawns(from_element,to_element)
 
-			self.show_board()
 
 			if self.check_win_condition(last_move) is True :
+				print(f"Move : {self.move}")
+				self.show_board()
 				print("Joueur 2")
 				print("GAGNÉ !!!!!!!!!!!!!")
 				return True
@@ -753,8 +793,11 @@ class Game:
 			for x in self.location_of_all_pawns_of_a_player(id) :
 				for state in self.next_state_for_a_pawn(x):
 					arrayOfNextStates = np.append(arrayOfNextStates, [state], axis=0)
-			print(arrayOfNextStates)
-			return np.random.choice(arrayOfNextStates)
+
+			randomIndex = np.random.randint(len(arrayOfNextStates), size=1)
+
+			return arrayOfNextStates[randomIndex][0]
+		
 
 
 	def all_empty_placement(self):
