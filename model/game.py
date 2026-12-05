@@ -38,6 +38,7 @@ class Display:
 
 class Game: 
     def __init__(self):
+        gameboard = self.GameBoard
         pass
  
     # à mettre dans un autre fichier 
@@ -75,4 +76,6 @@ class British_Museum(Ai):
 
     def next_state(self): 
         pass
+
+
 
