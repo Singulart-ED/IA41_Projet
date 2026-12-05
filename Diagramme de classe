@@ -1,0 +1,147 @@
+@startuml
+class ControlDisplayGame {
+
+run()	Lancer et coordonner une partie
+handle_turn()	Gérer le tour du joueur actuel
+handle_human_turn()	Récupérer l'action d'un joueur humain
+handle_ai_turn()	Récupérer l'action d'une IA
+update_display()	Demander à la View d'actualiser l'affichage
+
+}
+
+class DisplayGame {
+ -model : game Object
+ show_board() : void
+ +ask_player_emplacement() : int
+ -ask_who_play() : Player() ou Ai()
+
+ask_move()	Demander une position de départ et d'arrivée
+show_message()	Afficher un message
+show_error()	Afficher une erreur
+show_winner()	Afficher le gagnant
+
+}
+
+class Game {
+
+ -player1 : Player ou Ai
+ -player2 : Player ou Ai
+ -number_of_move : int
+
+ -add_one_move() : void
+ +get_number_of_move() : int
+
+ +start(player1=None : Objet, player2=None : Objet) : void
+ -set_player1() : Player() ou Ai()
+ -set_player2() : Player() ou Ai()
+
+ 'Pour faire toute la partie dans start qui est le placement des 8 pions
+ first_part_of_the_game() : void
+ 
+ 'Pour faire toute la partie dans start qui est après le placement des 8 pions
+ second_part_of_the_game() : void
+}
+
+
+
+
+'Fait les changements dans la variable gameboard
+class GameBoard {
+ -gameboard : array[][]
+
+ -set_value(x : int,y : int) : void
+ get_gameboard() : array[][]
+ initialize_gameboard() : void
+ coordonates_to_element(x : int,y : int) : int
+ element_to_coordonates(element : int) : int x, int y
+
+ place_pawn(to : int) : void
+ move_pawn(from : int, to : int) : void
+ return_element_from_coordinates(x : int,y : int) : int
+ +get_number_of_pawns_of_a_player(id : int) : int
+
+ +get_all_empty_placement() : array 
+ +location_of_all_pawns_of_a_player(id : int) : array 
+
+}
+
+'Vérifie tous ce qui est possible
+class Rules {
+
+ -max_number_of_pawns : int "8"
+ -max_number_of_pawns_per_player : int "4"
+ -player1_color : string "black"
+ -player2_color : string "red"
+
+ check_win_condition() : bool
+ check_in_a_row_win_condition(to : int) : bool
+ check_in_a_column_win_condition(to : int) : bool
+ check_in_diagonal_win_condition(to : int) : bool
+ check_in_square_win_condition(to : int) : bool
+
+
+ check_own_pawn(element : int, id : int) : bool
+
+'Faire des petites fonctions de vérification réutilisables, puis une fonction qui combine ces vérifications pour déterminer si un déplacement est autorisé.
+ check_if_move_is_valid(from : int, to : int) : bool
+ check_if_pawn_can_move(from : int) : bool
+ check_if_element_is_valid(element : int) : bool
+ check_if_empty(element : int) : bool
+
+}
+
+class Player {
+ #type : string "Humain"
+ #id : unique int
+ 
+ #set_type(nom : string) : void
+ +get_type() : string
+ +get_id() : int
+}
+
+abstract class Ai {
+ -type : string "Ai"
+ 
+ +get_type() : string
+ next_state_place_pawn(id : int) : int position
+ next_state_move_pawn(id : int) : int from, int to 
+
+ #next_state_for_a_pawn(element : int) : array
+}
+
+
+class British_museum {
+ -name : string "British_museum"
+
+ +get_name() : string
+ +next_state(id : int) : ?, une valeur, une position
+
+ random(array_of_possibilities : array[]) : ?, une valeur, une position
+
+}
+
+
+
+class Min_max {
+ -name : string "Min_max"
+
+ +get_name() : string
+ +next_state(id : int) : ?, une valeur, une position
+
+}
+
+Player <|-- Ai
+
+Ai <|-- British_museum
+Ai <|-- Min_max
+
+Game *-- Rules : class intern
+
+Game "1" *-- "2"  Player
+
+Game "1" *-- "1"  GameBoard
+
+DisplayGame -- Game
+ControlDisplayGame -- DisplayGame
+ControlDisplayGame -- Game
+@enduml

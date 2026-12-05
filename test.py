@@ -556,6 +556,9 @@ class Game:
 		else :
 			return False
 
+
+		
+
 	def check_if_move_is_valid(self, from_element, to_element):
 		x,y = self.element_to_coordinates(from_element)
 		a,b = self.element_to_coordinates(to_element)
