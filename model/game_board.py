@@ -1,6 +1,5 @@
 import numpy as np
 
-# from rules import Rules
 
 
 class GameBoard:
@@ -137,6 +136,9 @@ class GameBoard:
     def get_element_from_coordinates(self, x, y) :
         return self.__gameBoard[x][y]
 
+    def get_a_row_from_gameboard(self, x) :
+        return self.__gameBoard[x]
+
 
     def get_element_from_element(self, element) :
         x,y = self.element_to_coordinates(element)
@@ -166,33 +168,16 @@ class GameBoard:
 
 
 
-    # À modifier, il ne devrait y avoir qu'une seule fonction qui vient de l'objet rule qui vérifie tout et rien d'autre dans l'objet gameBoard    
-    def place_pawns(self, element, id):
-        if self.player1.id == id or self.player2.id == id :
-            if self.check_if_element_is_valid(element) :
-                if self.actual_number_of_pawns < self.max_number_of_pawns :
-                    if self.check_if_empty(element) :
-                        if self.player1.id == id and self.player1_number_of_pawns_placed < self.max_number_of_pawns_per_player :
-                            self.__set_value(element, id)
 
-                        if self.player2.id == id and self.player2_number_of_pawns_placed < self.max_number_of_pawns_per_player :
-                            self.__set_value(element, id)
-
-                    else :
-                        print("Un pion est déjà sur cette case")
-                else :
-                    print("Nombre de pions max atteint")
-        else :
-            print("Joueur non valide")
 
 
 gameboard = GameBoard()
 
-print(gameboard.get_gameBoard())
-print(gameboard.get_element_from_element(1))
-print(gameboard.get_all_empty_location())
-print(gameboard.get_location_of_all_pawns_of_a_player(1))
-print(gameboard.get_number_of_pawns_of_a_player(1))
+# print(gameboard.get_gameBoard())
+# print(gameboard.get_element_from_element(1))
+# print(gameboard.get_all_empty_location())
+# print(gameboard.get_location_of_all_pawns_of_a_player(1))
+# print(gameboard.get_number_of_pawns_of_a_player(1))
 
 # print(gameboard._set_value(1,5))
 

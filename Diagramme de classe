@@ -24,6 +24,8 @@ show_winner()	Afficher le gagnant
 
 class Game {
 
+ -gameboard : GameBoard Object
+ -rules : Rules Object
  -player1 : Player ou Ai
  -player2 : Player ou Ai
  -number_of_move : int
@@ -40,6 +42,9 @@ class Game {
  
  'Pour faire toute la partie dans start qui est après le placement des 8 pions
  second_part_of_the_game() : void
+
+ place_pawn(to : int) : void
+ move_pawn(from : int, to : int) : void
 }
 
 
@@ -50,18 +55,19 @@ class GameBoard {
  -gameboard : array[][]
 
  -set_value(x : int,y : int) : void
- get_gameboard() : array[][]
- initialize_gameboard() : void
- coordonates_to_element(x : int,y : int) : int
- element_to_coordonates(element : int) : int x, int y
+ +get_gameboard() : array[][]
 
- place_pawn(to : int) : void
- move_pawn(from : int, to : int) : void
- return_element_from_coordinates(x : int,y : int) : int
+ +coordonates_to_element(x : int,y : int) : int
+ +element_to_coordonates(element : int) : int x, int y
+ +get_element_from_coordinates(x : int,y : int) : int
+ +get_element_from_element(element : int) : int
+ +get_all_empty_location() : array 
+ +get_location_of_all_pawns_of_a_player(id : int) : array 
+ +get_all_locations_of_value(id : int) : array
  +get_number_of_pawns_of_a_player(id : int) : int
 
- +get_all_empty_placement() : array 
- +location_of_all_pawns_of_a_player(id : int) : array 
+
+
 
 }
 
@@ -73,22 +79,22 @@ class Rules {
  -player1_color : string "black"
  -player2_color : string "red"
 
- check_win_condition() : bool
- check_in_a_row_win_condition(to : int) : bool
- check_in_a_column_win_condition(to : int) : bool
- check_in_diagonal_win_condition(to : int) : bool
- check_in_square_win_condition(to : int) : bool
-
-
+ +check_if_empty(gameboard : GameBoard Object, element : int) : bool
+ +check_in_a_row_win_condition(gameboard : GameBoard Object, to : int) : bool
+ +check_in_a_column_win_condition(gameboard : GameBoard Object, to : int) : bool
+ +check_in_diagonal_win_condition(gameboard : GameBoard Object, to : int) : bool
+ +check_in_square_win_condition(gameboard : GameBoard Object, to : int) : bool
+ +check_win_condition(gameboard : GameBoard Object) : bool
+ +check_if_move_is_valid(from : int, to : int) : bool
+ +check_if_pawn_can_move(from : int) : bool
+ +check_if_element_is_valid(element : int) : bool
+ 
  check_own_pawn(element : int, id : int) : bool
 
-'Faire des petites fonctions de vérification réutilisables, puis une fonction qui combine ces vérifications pour déterminer si un déplacement est autorisé.
- check_if_move_is_valid(from : int, to : int) : bool
- check_if_pawn_can_move(from : int) : bool
- check_if_element_is_valid(element : int) : bool
- check_if_empty(element : int) : bool
-
+ authorize_move_pawn(from : int, to : int) : bool
+ authorize_place_pawn(to : int) : bool
 }
+
 
 class Player {
  #type : string "Humain"

@@ -1,81 +1,59 @@
-#Pour mon prochain projet de dev :
-    # Faire des tests unitaires
-    # Faire un diagramme de classe avant de commencer pour réfléchir à l'architecture
-    # Ne pas attendre avant de refactoriser
-
-
-
-
-from abc import ABCMeta, abstractmethod  
 import numpy as np
+from game_board import GameBoard
+from rules import Rules
  
 
-
-
-# MVC
-
-# Controler : a besoin du model et de la view
-class ControlDisplay: 
-    def __init__(self):
-        pass
-
-
-
-# View : a besoin du model
-class Display: 
-    def __init__(self):
-        pass
-
-
-
-########################################
-# Partie Model
-
-
-# Faire en sorte d'éviter de réecrire 20 fois la même fonction
-# par exemple vérifié qu'un int soit en 1 et 25
-# vérifier la valeur d'un emplacement 
 
 class Game: 
     def __init__(self):
-        gameboard = self.GameBoard
-        pass
+        self.gameboard = GameBoard()
+        self.rules = Rules()
+
+
+    # À modifier, il ne devrait y avoir qu'une seule fonction qui vient de l'objet rule qui vérifie tout et rien d'autre dans l'objet gameBoard    
+    # def place_pawns(self, element, id):
+    #     if self.player1.id == id or self.player2.id == id :
+    #         if self.check_if_element_is_valid(element) :
+    #             if self.actual_number_of_pawns < self.max_number_of_pawns :
+    #                 if self.check_if_empty(element) :
+    #                     if self.player1.id == id and self.player1_number_of_pawns_placed < self.max_number_of_pawns_per_player :
+    #                         self.__set_value(element, id)
+
+    #                     if self.player2.id == id and self.player2_number_of_pawns_placed < self.max_number_of_pawns_per_player :
+    #                         self.__set_value(element, id)
+
+    #                 else :
+    #                     print("Un pion est déjà sur cette case")
+    #             else :
+    #                 print("Nombre de pions max atteint")
+    #     else :
+    #         print("Joueur non valide")
  
-    # à mettre dans un autre fichier 
-    class GameBoard:
-        def __init__(self):
-            pass
 
- 
-class Rules: 
-    def __init__(self):
-        self._max_number_of_pawns = 8 #le _ est pour signifier privé car python n'a pas le concept de privé public
-        pass
-
-class Player: 
-    def __init__(self):
-        pass
+game = Game()
 
 
 
-class Ai(Player, metaclass=ABCMeta): 
-    def __init__(self):
-        super().__init__()
-        pass
 
-    @abstractmethod  
-    def next_state(self):  
-        # Message d'erreur.  
-        raise NotImplementedError("Impossible de retourner les états d'une IA générique") 
-
-
-class British_Museum(Ai): 
-    def __init__(self):
-        super().__init__()
-        pass
-
-    def next_state(self): 
-        pass
-
-
-
+print(game.gameboard.get_gameBoard())
+# print(game.rules.check_if_empty(game.gameboard, 1))
+# print(game.rules.check_in_a_row_win_condition(game.gameboard, 0))
+# print(game.rules.check_in_a_column_win_condition(game.gameboard, 0))
+# print(game.rules.check_in_diagonal_win_condition(game.gameboard, 0, 0))
+# print(game.rules.check_in_square_win_condition(game.gameboard, 1, 1))
+# print(game.rules.check_in_square_win_condition(game.gameboard, 2, 1))
+# print(game.rules.check_in_square_win_condition(game.gameboard, 1, 2))
+# print(game.rules.check_in_square_win_condition(game.gameboard, 2, 2))
+# print(game.rules.check_in_square_win_condition(game.gameboard, 0, 0))
+# print(game.rules.check_win_condition(game.gameboard, 7))
+# print(game.rules.check_if_element_is_valid(7))
+# print(game.rules.check_if_element_is_valid("a"))
+# print(game.rules.check_if_element_is_valid(100))
+# print(game.rules.check_if_pawn_can_move(game.gameboard, 1))
+# print(game.rules.check_if_move_is_valid(game.gameboard, 1,2))
+# print(game.rules.check_if_move_is_valid(game.gameboard, 1,6))
+# print(game.rules.check_if_move_is_valid(game.gameboard, 1,7))
+# print(game.rules.check_if_move_is_valid(game.gameboard, 1,5))
+# print(game.rules.check_if_move_is_valid(game.gameboard, 1,21))
+# print(game.rules.check_own_pawn(game.gameboard, 1, 1))
+# print(game.rules.check_own_pawn(game.gameboard, 1, 0))

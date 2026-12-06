@@ -1,4 +1,5 @@
-# from game_board import GameBoard
+from game_board import GameBoard
+import numpy as np
 
 
 class Rules: 
@@ -8,9 +9,290 @@ class Rules:
         self.__player1_color = "black"
         self.__player2_color = "red"
 
-    def check_if_empty(self, element):
-        x,y = self.element_to_coordinates(element)
-        if self.gameBoard[x][y] == 0 :
+    def check_if_empty(self, gameboard: GameBoard, element):
+        if gameboard.get_element_from_element(element) == 0 :
+            return True
+        else :
+            return False
+
+
+    def check_win_condition(self, gameboard : GameBoard, to_element):
+            x,y = gameboard.element_to_coordinates(to_element)
+            return (
+                self.check_in_a_row_win_condition(gameboard, x) or
+                self.check_in_a_column_win_condition(gameboard, y) or
+                self.check_in_diagonal_win_condition(gameboard, x, y) or
+                self.check_in_square_win_condition(gameboard, x, y)
+            )
+
+
+    def check_in_a_row_win_condition(self, gameboard: GameBoard, x) :
+        unique_elements, counts = np.unique(gameboard.get_a_row_from_gameboard(x), return_counts=True)
+        index = np.where(counts == 4)[0]
+        counter = 0
+        lastValue = 0
+        if index.size > 0 and unique_elements[index[0]] != 0 :
+            for i in range(5) :
+                if gameboard.get_element_from_coordinates(x, i) != 0 and gameboard.get_element_from_coordinates(x, i) in unique_elements :
+                    if i == 0 :
+                        lastValue = gameboard.get_element_from_coordinates(x, i)
+                        counter+=1
+                    if i != 0 :
+                        if lastValue != gameboard.get_element_from_coordinates(x, i) :
+                            counter = 0
+                        lastValue = gameboard.get_element_from_coordinates(x, i)
+                        counter+=1
+                    if counter == 4 :
+                        return True
+                else :
+                    counter = 0
+        return False
+
+    
+    def check_in_a_column_win_condition(self, gameboard: GameBoard, y) :
+        column =  np.array([0, 0, 0, 0, 0])
+        for i in range(5):
+            column[i] = gameboard.get_element_from_coordinates(i, y)
+        unique_elements, counts = np.unique(column, return_counts=True)
+        index = np.where(counts == 4)[0]
+        counter = 0
+        lastValue = 0
+        if index.size > 0 and unique_elements[index[0]] != 0 :
+            for i in range(5) :
+                if column[i] != 0 and column[i] in unique_elements :
+                    if i == 0 :
+                        lastValue = column[i] 
+                        counter+=1
+                    if i != 0 :
+                        if lastValue != column[i]  :
+                            counter = 0
+                        lastValue = column[i] 
+                        counter+=1
+                    if counter == 4 :
+                        return True
+                else :
+                    counter = 0
+        return False
+
+
+    def check_in_diagonal_win_condition(self, gameboard: GameBoard, x, y) :
+        diagonal1 =  np.array([], dtype='int16')
+        diagonal2 =  np.array([], dtype='int16')
+        xDiag1 = x
+        yDiag1 = y
+        while True:
+            if xDiag1 == 0 or yDiag1 == 0 :
+                break
+            xDiag1-=1
+            yDiag1-=1
+        for _ in range(5):
+            diagonal1 = np.append(diagonal1, gameboard.get_element_from_coordinates(xDiag1, yDiag1))
+            xDiag1+=1
+            yDiag1+=1
+            if xDiag1 == 5 or yDiag1 == 5 :
+                break
+
+        xDiag2 = x
+        yDiag2 = y
+        while True:
+            if xDiag2 == 4 or yDiag2 == 0 :
+                break
+            xDiag2+=1
+            yDiag2-=1
+        for _ in range(5):
+            diagonal2 = np.append(diagonal2, gameboard.get_element_from_coordinates(xDiag2, yDiag2))
+            xDiag2-=1
+            yDiag2+=1
+            if xDiag2 == -1 or yDiag2 == 5 :
+                break
+
+        for y in range(2) :
+            if y == 0 :
+                diagonals = diagonal1
+            else :
+                diagonals = diagonal2
+
+            if np.size(diagonals) < 4 :
+                continue
+
+            unique_elements, counts = np.unique(diagonals, return_counts=True)
+            index = np.where(counts == 4)[0]
+            counter = 0
+            lastValue = 0
+            if index.size > 0 and unique_elements[index[0]] != 0 :
+                for i in range(5) :
+                    if diagonals[i] != 0 and diagonals[i]  in unique_elements :
+                        if i == 0 :
+                            lastValue = diagonals[i] 
+                            counter+=1
+                        if i != 0 :
+                            if lastValue != diagonals[i]  :
+                                counter = 0
+                            lastValue = diagonals[i] 
+                            counter+=1
+                        if counter == 4 :
+                            return True
+                    else :
+                        counter = 0
+        return False
+
+
+    def check_in_square_win_condition(self, gameboard: GameBoard, x, y) :
+
+        square1 =  np.array([], dtype='int16')
+        square2 =  np.array([], dtype='int16')
+        square3 =  np.array([], dtype='int16')
+        square4 =  np.array([], dtype='int16')
+
+        # print(f"x : {x}, y : {y}")
+        
+        # Square 1
+        # x y
+        # x y+1
+        # x-1 y+1
+        # x-1 y
+        square1 = np.append(square1, gameboard.get_element_from_coordinates(x, y))
+        if x-1 >= 0 and y+1 <= 4 :
+            square1 = np.append(square1, gameboard.get_element_from_coordinates(x, y + 1))
+            square1 = np.append(square1, gameboard.get_element_from_coordinates(x - 1, y + 1))
+            square1 = np.append(square1, gameboard.get_element_from_coordinates(x - 1, y))
+
+        # Square 2
+        # x y
+        # x-1 y
+        # x-1 y-1
+        # x y-1
+        square2 = np.append(square2, gameboard.get_element_from_coordinates(x, y))
+        if x-1 >= 0 and y-1 >= 0 :
+            square2 = np.append(square2, gameboard.get_element_from_coordinates(x - 1, y))
+            square2 = np.append(square2, gameboard.get_element_from_coordinates(x - 1, y - 1))
+            square2 = np.append(square2, gameboard.get_element_from_coordinates(x, y - 1))
+
+        # Square 3
+        # x y
+        # x y-1
+        # x+1 y-1
+        # x+1 y
+        square3 = np.append(square3, gameboard.get_element_from_coordinates(x, y))
+        if x+1 <= 4 and y-1 >= 0 :
+            square3 = np.append(square3, gameboard.get_element_from_coordinates(x, y - 1))
+            square3 = np.append(square3, gameboard.get_element_from_coordinates(x + 1, y - 1))
+            square3 = np.append(square3, gameboard.get_element_from_coordinates(x + 1, y))
+
+        # Square 4
+        # x y
+        # x+1 y
+        # x+1 y+1
+        # x y+1
+        square4 = np.append(square4, gameboard.get_element_from_coordinates(x, y))
+        if x+1 <= 4 and y+1 <= 4 :
+            square4 = np.append(square4, gameboard.get_element_from_coordinates(x + 1, y))
+            square4 = np.append(square4, gameboard.get_element_from_coordinates(x + 1, y + 1))
+            square4 = np.append(square4, gameboard.get_element_from_coordinates(x, y + 1))
+
+
+
+        for y in range(4) :
+            if y == 0 :
+                squares = square1
+            elif y == 1 :
+                squares = square2
+            elif y == 2 :
+                squares = square3
+            else :
+                squares = square4
+
+            if np.size(squares) < 4 :
+                continue
+
+            unique_elements, counts = np.unique(squares, return_counts=True)
+            index = np.where(counts == 4)[0]
+            if index.size > 0 and unique_elements[index[0]] != 0 :
+                return True
+        return False
+
+
+    def check_if_element_is_valid(self, element) :
+        if isinstance(element, int):
+            if (element >= 1 and element <= 25 and element ):
+                return True
+            else:
+                print("Element non valide, element entre 1 et 25")
+                return False
+        else:
+            print("Element non valide, element doit être de type int")
+            return False
+        
+
+    def check_if_pawn_can_move(self, gameboard: GameBoard, element) :
+
+        x,y = gameboard.element_to_coordinates(element)
+
+        if 0 <= x <= 4 and 0 <= y+1 <= 4 :
+            if (gameboard.get_element_from_coordinates(x, y + 1) == 0) :
+                # print(x, y+1)
+                return True
+        
+        if 0 <= x <= 4 and 0 <= y-1 <= 4 :
+            if (gameboard.get_element_from_coordinates(x, y - 1) == 0) :
+                # print(x, y-1)
+                return True
+
+        if 0 <= x+1 <= 4 and 0 <= y <= 4 :
+            if (gameboard.get_element_from_coordinates(x + 1, y) == 0) :
+                # print(x+1, y)
+                return True
+
+        if 0 <= x-1 <= 4 and 0 <= y <= 4 :
+            if (gameboard.get_element_from_coordinates(x - 1, y) == 0) :
+                # print(x-1, y)
+                return True
+
+        if 0 <= x+1 <= 4 and 0 <= y+1 <= 4 :
+            if (gameboard.get_element_from_coordinates(x + 1, y + 1) == 0) :
+                # print(x+1, y+1)
+                return True
+            
+        if 0 <= x+1 <= 4 and 0 <= y-1 <= 4 :
+            if (gameboard.get_element_from_coordinates(x + 1, y - 1) == 0) :
+                # print(x+1, y-1)
+                return True
+        
+        if 0 <= x-1 <= 4 and 0 <= y+1 <= 4 :
+            if (gameboard.get_element_from_coordinates(x - 1, y + 1) == 0) :
+                # print(x-1, y+1)
+                return True
+        
+        if 0 <= x-1 <= 4 and 0 <= y-1 <= 4 :
+            if (gameboard.get_element_from_coordinates(x - 1, y - 1) == 0) :
+                # print(x-1, y-1)
+                return True
+
+        print("Pion non déplaçable")
+        return False
+
+
+    def check_if_move_is_valid(self, gameboard: GameBoard, from_element, to_element):
+        x,y = gameboard.element_to_coordinates(from_element)
+        a,b = gameboard.element_to_coordinates(to_element)
+        
+        # liste des points à check 
+        if ( 
+            x == a and y+1 == b or # à droite 
+            x == a and y-1 == b or # à gauche
+            x+1 == a and y == b or # en haut
+            x-1 == a and y == b or # en bas
+            x+1 == a and y+1 == b or # en haut à droite 
+            x+1 == a and y-1 == b or # en haut à gauche 
+            x-1 == a and y+1 == b or # en bas à droite 
+            x-1 == a and y-1 == b    # en bas à gauche 
+        ) :
+            return True
+        return False
+
+
+    def check_own_pawn(self, gameboard: GameBoard, element, id) :
+        if gameboard.get_element_from_element(element) == id :
             return True
         else :
             return False
