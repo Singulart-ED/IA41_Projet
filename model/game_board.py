@@ -6,7 +6,7 @@ class GameBoard:
 	
     def __init__(self):
         self.__gameBoard = np.array(
-            [[0, 0, 0, 0, 0], 
+            [[1, 1, 0, 0, 0], 
             [0, 0, 0, 0, 0], 
             [0, 0, 0, 0, 0], 
             [0, 0, 0, 0, 0], 
@@ -165,6 +165,9 @@ class GameBoard:
 
     def get_number_of_pawns_of_a_player(self, id):
         return len(self.get_all_locations_of_value(id))
+
+    def get_number_of_pawns(self):
+        return 25 - len(self.get_all_locations_of_value(0))
 
 
 

@@ -32,8 +32,18 @@ class Game:
 
 game = Game()
 
+class Player:
+
+	compteur_id = 0  
+
+	def __init__(self):
+		Player.compteur_id += 1
+		self.id = Player.compteur_id
 
 
+
+player1 = Player()
+player2 = Player()
 
 print(game.gameboard.get_gameBoard())
 # print(game.rules.check_if_empty(game.gameboard, 1))
@@ -57,3 +67,9 @@ print(game.gameboard.get_gameBoard())
 # print(game.rules.check_if_move_is_valid(game.gameboard, 1,21))
 # print(game.rules.check_own_pawn(game.gameboard, 1, 1))
 # print(game.rules.check_own_pawn(game.gameboard, 1, 0))
+# print(game.gameboard.get_number_of_pawns())
+# print(game.rules.authorize_place_pawn(game.gameboard, player1, player2, 1, 3))
+# print(game.rules.authorize_place_pawn(game.gameboard, player1, player2, 1, 0))
+# print(game.rules.authorize_place_pawn(game.gameboard, player1.id, player2.id, 1, player1.id))
+# print(game.rules.check_if_2_pawns_have_same_id(game.gameboard, 1, 2, player1.id))
+

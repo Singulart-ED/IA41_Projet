@@ -296,3 +296,71 @@ class Rules:
             return True
         else :
             return False
+
+
+    # def check_if_2_pawns_have_same_id(self, gameboard: GameBoard, from_element, to_element, id) :
+    #     if self.check_own_pawn(gameboard, from_element, id) and self.check_own_pawn(gameboard, to_element, id) :
+    #         return True
+    #     else :
+    #         return False
+        
+
+    def get_max_number_of_pawns(self) :
+        return self.__max_number_of_pawns  
+
+
+    def get_max_number_of_pawns_per_player(self) :
+        return self.__max_number_of_pawns_per_player  
+
+
+
+
+    def authorize_place_pawn(self, gameboard: GameBoard, player1_id, player2_id, element, id):
+        if player1_id == id or player2_id == id :
+
+            if self.check_if_element_is_valid(element) :
+
+                if gameboard.get_number_of_pawns() < self.get_max_number_of_pawns() :
+
+                    if self.check_if_empty(gameboard, element) :
+
+                        if player1_id == id and gameboard.get_number_of_pawns_of_a_player(player1_id) < self.get_max_number_of_pawns_per_player() :
+                            # self.__set_value(element, id)
+                            return True
+
+                        if player2_id == id and gameboard.get_number_of_pawns_of_a_player(player2_id) < self.get_max_number_of_pawns_per_player() :
+                            # self.__set_value(element, id)
+                            return True
+
+                    else :
+                        print("Un pion est déjà sur cette case")
+                else :
+                    print("Nombre de pions max atteint")
+        else :
+            print("Joueur non valide")
+
+        return False
+
+
+
+
+# ICIiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+# ICIiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+# ICIiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+# ICIiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+    def authorize_move_pawn(self, gameboard : GameBoard, from_element, to_element, id):
+        if self.check_if_element_is_valid(from_element) and self.check_if_element_is_valid(to_element) :
+            if self.check_if_move_is_valid(gameboard, from_element, to_element) :
+                if self.check_own_pawn(gameboard, from_element, id) :
+                    if self.check_if_empty(to_element) :
+                        x,y = self.element_to_coordinates(to_element)
+                        self.gameBoard[x][y] = id
+                        x,y = self.element_to_coordinates(from_element)
+                        self.gameBoard[x][y] = 0
+                    else :
+                        print("Un pion est déjà sur cette case")
+                else :
+                    print("Ce pion ne t'appartiens pas")
+            else :
+                print("Déplacement impossible, seules les cases autour du pion sont autorisées.")
