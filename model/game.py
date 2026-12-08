@@ -3,13 +3,49 @@ from game_board import GameBoard
 from rules import Rules
 from player import Player
 from ai import Ai
+from british_museum import British_museum
  
 
 
 class Game: 
+
     def __init__(self):
-        self.gameboard = GameBoard()
-        self.rules = Rules()
+
+        # À remettre en double _ 
+        self._gameboard = GameBoard()
+        self._player1 = None
+        self._player2 = None
+        # À remettre en double _ 
+
+        self.__rules = Rules()
+
+        self.__move = 0
+
+
+    def __add_one_move(self) :
+        self.__move+=1
+
+
+    def __set_player(self, bool) :
+        self._player1
+
+
+    def get_number_of_move(self) :
+        return self.move
+
+
+    def start_game(self,player1=None, player2=None) :
+
+        if player1 is None :
+            print("Oui")
+            self.player1 = British_museum()
+            print(self.player1.get_name())
+        
+        if player2 is None :
+            self.player2 = British_museum()
+
+
+
 
 
     # À modifier, il ne devrait y avoir qu'une seule fonction qui vient de l'objet rule qui vérifie tout et rien d'autre dans l'objet gameBoard    
@@ -38,15 +74,22 @@ game = Game()
 
 
 
-player1 = Player()
-player2 = Player()
-ai = Ai()
+# player1 = Player()
+# player2 = Player()
+# ai1 = Ai()
+# ai2 = British_museum()
 
 # print(player1.get_id())
 # print(player1.get_type())
 
-print(game.gameboard.get_copy_of_gameBoard())
+print(game._gameboard.get_copy_of_gameBoard())
+print(game.start_game())
+print(game._player1.get_name())
+print(game._player2)
+# print(ai2.get_id())
 
+# print(ai2._next_state_place_pawn(game.gameboard))
+# print(ai2._next_state_move_pawn(game.gameboard))
 
 # print(ai.next_state_for_a_pawn(game.gameboard, game.rules, 5))
 

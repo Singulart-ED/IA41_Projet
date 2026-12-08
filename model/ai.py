@@ -42,7 +42,7 @@ class Ai:
 
 
     # Prend un emplacement et retourne un tableau avec [emplacement, possible déplacement]
-    def next_state_for_a_pawn(self, gameboard : GameBoard, rules : Rules, element):
+    def next_state_for_a_pawn(self, gameboard : GameBoard, element):
 
         arrayOfNextState = np.empty((0, 2), dtype='int16')
 
