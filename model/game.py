@@ -1,6 +1,8 @@
 import numpy as np
 from game_board import GameBoard
 from rules import Rules
+from player import Player
+from ai import Ai
  
 
 
@@ -32,20 +34,27 @@ class Game:
 
 game = Game()
 
-class Player:
 
-	compteur_id = 0  
-
-	def __init__(self):
-		Player.compteur_id += 1
-		self.id = Player.compteur_id
 
 
 
 player1 = Player()
 player2 = Player()
+ai = Ai()
 
-print(game.gameboard.get_gameBoard())
+# print(player1.get_id())
+# print(player1.get_type())
+
+print(game.gameboard.get_copy_of_gameBoard())
+
+
+# print(ai.next_state_for_a_pawn(game.gameboard, game.rules, 5))
+
+# test = game.gameboard.get_gameBoard()
+# test[0][0] = 10
+# print(test)
+# print(game.gameboard.get_gameBoard())
+
 # print(game.rules.check_if_empty(game.gameboard, 1))
 # print(game.rules.check_in_a_row_win_condition(game.gameboard, 0))
 # print(game.rules.check_in_a_column_win_condition(game.gameboard, 0))
@@ -73,3 +82,10 @@ print(game.gameboard.get_gameBoard())
 # print(game.rules.authorize_place_pawn(game.gameboard, player1.id, player2.id, 1, player1.id))
 # print(game.rules.check_if_2_pawns_have_same_id(game.gameboard, 1, 2, player1.id))
 
+# print(game.rules.authorize_move_pawn(game.gameboard, "a", 2, player1.id))
+# print(game.rules.authorize_move_pawn(game.gameboard, 1, 50, player1.id))
+# print(game.rules.authorize_move_pawn(game.gameboard, 1, 20, player1.id))
+# print(game.rules.authorize_move_pawn(game.gameboard, 2, 3, player2.id))
+# print(game.rules.authorize_move_pawn(game.gameboard, 3, 4, player2.id))
+# print(game.rules.authorize_move_pawn(game.gameboard, 2, 3, player1.id))
+# print(game.rules.authorize_move_pawn(game.gameboard, 3, 4, player1.id))

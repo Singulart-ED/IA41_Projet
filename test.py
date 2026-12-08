@@ -828,7 +828,7 @@ class Game:
 
 
 
-	# Prend un emplacement et retour un tableau avec [emplacement, possible déplacement]
+	# Prend un emplacement et retourne un tableau avec [emplacement, possible déplacement]
 	def next_state_for_a_pawn(self, element):
 
 		arrayOfNextState = np.empty((0, 2), dtype='int16')

@@ -6,9 +6,9 @@ class GameBoard:
 	
     def __init__(self):
         self.__gameBoard = np.array(
-            [[1, 1, 0, 0, 0], 
+            [[0, 0, 0, 0, 0], 
             [0, 0, 0, 0, 0], 
-            [0, 0, 0, 0, 0], 
+            [0, 0, 1, 0, 0], 
             [0, 0, 0, 0, 0], 
             [0, 0, 0, 0, 0]])
 
@@ -129,8 +129,8 @@ class GameBoard:
         self.__gameBoard[x][y] = id
 
 
-    def get_gameBoard(self) :
-        return self.__gameBoard
+    def get_copy_of_gameBoard(self) :
+        return np.array(self.__gameBoard, copy=True)  
 
 
     def get_element_from_coordinates(self, x, y) :

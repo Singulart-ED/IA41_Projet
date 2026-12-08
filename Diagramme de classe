@@ -55,7 +55,7 @@ class GameBoard {
  -gameboard : array[][]
 
  -set_value(x : int,y : int) : void
- +get_gameboard() : array[][]
+ +get_copy_of_gameBoard() : array[][]
 
  +coordonates_to_element(x : int,y : int) : int
  +element_to_coordonates(element : int) : int x, int y
@@ -65,9 +65,6 @@ class GameBoard {
  +get_location_of_all_pawns_of_a_player(id : int) : array 
  +get_all_locations_of_value(id : int) : array
  +get_number_of_pawns_of_a_player(id : int) : int
-
-
-
 
 }
 
@@ -79,40 +76,40 @@ class Rules {
  -player1_color : string "black"
  -player2_color : string "red"
 
- +check_if_empty(gameboard : GameBoard Object, element : int) : bool
- +check_in_a_row_win_condition(gameboard : GameBoard Object, to : int) : bool
- +check_in_a_column_win_condition(gameboard : GameBoard Object, to : int) : bool
- +check_in_diagonal_win_condition(gameboard : GameBoard Object, to : int) : bool
- +check_in_square_win_condition(gameboard : GameBoard Object, to : int) : bool
- +check_win_condition(gameboard : GameBoard Object) : bool
- +check_if_move_is_valid(from : int, to : int) : bool
- +check_if_pawn_can_move(from : int) : bool
+ +check_if_empty(gameboard : Object, element : int) : bool
+ +check_in_a_row_win_condition(gameboard : Object, to : int) : bool
+ +check_in_a_column_win_condition(gameboard : Object, to : int) : bool
+ +check_in_diagonal_win_condition(gameboard : Object, to : int) : bool
+ +check_in_square_win_condition(gameboard : Object, to : int) : bool
+ +check_win_condition(gameboard : Object) : bool
+ +check_if_move_is_valid(gameboard : Object, from : int, to : int) : bool
+ +check_if_pawn_can_move(gameboard : Object, from : int) : bool
  +check_if_element_is_valid(element : int) : bool
- 
- check_own_pawn(element : int, id : int) : bool
+ +check_own_pawn(gameboard : Object, element : int, id : int) : bool
 
- authorize_move_pawn(from : int, to : int) : bool
- authorize_place_pawn(to : int) : bool
+ +authorize_place_pawn(gameboard : Object, player1_id : int, player2_id : int, element : int, id : int) : bool
+ +authorize_move_pawn((gameboard : Object, from : int, to : int, id : int) : bool
 }
 
 
 class Player {
- #type : string "Humain"
- #id : unique int
+ -type : string "Humain"
+ -id : unique int impair
  
- #set_type(nom : string) : void
  +get_type() : string
  +get_id() : int
 }
 
 abstract class Ai {
- -type : string "Ai"
+ #type : string "Ai"
+ #id : unique int pair
  
  +get_type() : string
- next_state_place_pawn(id : int) : int position
- next_state_move_pawn(id : int) : int from, int to 
-
- #next_state_for_a_pawn(element : int) : array
+ +get_id() : int
+ 
+ #next_state_place_pawn(gameboard : Object, rules Object) : int position
+ #next_state_move_pawn(gameboard : Object, rules Object) : int from, int to 
+ #next_state_for_a_pawn(gameboard : Object, rules Object, element : int) : array
 }
 
 
@@ -120,8 +117,9 @@ class British_museum {
  -name : string "British_museum"
 
  +get_name() : string
- +next_state(id : int) : ?, une valeur, une position
 
+ #next_state_place_pawn(gameboard : Object, rules Object) : int position
+ #next_state_move_pawn(gameboard : Object, rules Object) : int from, int to 
  random(array_of_possibilities : array[]) : ?, une valeur, une position
 
 }
@@ -132,20 +130,23 @@ class Min_max {
  -name : string "Min_max"
 
  +get_name() : string
- +next_state(id : int) : ?, une valeur, une position
 
+ #next_state_place_pawn(gameboard : Object, rules Object) : int position
+ #next_state_move_pawn(gameboard : Object, rules Object) : int from, int to 
 }
 
-Player <|-- Ai
 
 Ai <|-- British_museum
 Ai <|-- Min_max
 
 Game *-- Rules : class intern
 
-Game "1" *-- "2"  Player
+Game "1" *-- "0..2"  Player
 
 Game "1" *-- "1"  GameBoard
+
+Game "1" *-- "0..2" Ai
+
 
 DisplayGame -- Game
 ControlDisplayGame -- DisplayGame

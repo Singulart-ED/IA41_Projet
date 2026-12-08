@@ -342,25 +342,39 @@ class Rules:
         return False
 
 
+# check_if_element_is_valid peut être à mettre autre part ?
+
+# ICIiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+# ICIiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+# ICIiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+# ICIiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
 
-# ICIiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-# ICIiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-# ICIiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-# ICIiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-    def authorize_move_pawn(self, gameboard : GameBoard, from_element, to_element, id):
+
+
+    def authorize_move_pawn(self, gameboard : GameBoard, from_element, to_element, player_id):
+
         if self.check_if_element_is_valid(from_element) and self.check_if_element_is_valid(to_element) :
+
             if self.check_if_move_is_valid(gameboard, from_element, to_element) :
-                if self.check_own_pawn(gameboard, from_element, id) :
-                    if self.check_if_empty(to_element) :
-                        x,y = self.element_to_coordinates(to_element)
-                        self.gameBoard[x][y] = id
-                        x,y = self.element_to_coordinates(from_element)
-                        self.gameBoard[x][y] = 0
+
+                if self.check_own_pawn(gameboard, from_element, player_id) :
+
+                    if self.check_if_empty(gameboard, to_element) :
+                        # x,y = self.element_to_coordinates(to_element)
+                        # self.gameBoard[x][y] = player_id
+                        # x,y = self.element_to_coordinates(from_element)
+                        # self.gameBoard[x][y] = 0
+
+                        return True
                     else :
                         print("Un pion est déjà sur cette case")
+
                 else :
                     print("Ce pion ne t'appartiens pas")
+
             else :
                 print("Déplacement impossible, seules les cases autour du pion sont autorisées.")
+        
+        return False
