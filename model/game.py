@@ -15,36 +15,162 @@ class Game:
         self._gameboard = GameBoard()
         self._player1 = None
         self._player2 = None
+        self._rules = Rules()
+
         # À remettre en double _ 
 
-        self.__rules = Rules()
-
         self.__move = 0
+
+
 
 
     def __add_one_move(self) :
         self.__move+=1
 
 
-    def __set_player(self, bool) :
-        self._player1
-
-
     def get_number_of_move(self) :
         return self.move
 
+    
+    def __set_player(self, player, bool) :
+
+        if bool is True :
+            self._player1 = player
+        else :
+            self._player2 = player
+
+
+    # Soit je lance une partie et je donne les joueur en paramètres
+    # Soit je lance une partie sans paramètre et on me demande pour les 2 joueurs qui joue
 
     def start_game(self,player1=None, player2=None) :
 
+        # Partie qui vérifie si player 1 et 2 sont données en paramètre
+
         if player1 is None :
-            print("Oui")
-            self.player1 = British_museum()
-            print(self.player1.get_name())
+            # demander qui joue ? Player ou Ai ?
+
+            pass
+        
+        else :
+            self.__set_player(player1, True) 
+
+            # self.player1 = British_museum()
+            # print(self.player1.get_name())
         
         if player2 is None :
-            self.player2 = British_museum()
+            pass
+            # demander qui joue ? Player ou Ai ?
+
+            # self.player2 = British_museum()
+
+        else :
+            self.__set_player(player2, False) 
 
 
+        # Début de la partie
+
+        print(self._player1.get_name())
+        print(self._player2.get_name())
+
+
+
+
+        print("La partie commence !!")
+        
+
+        
+        last_move = 0
+
+        # Place les 4 pions de chaque joueur
+
+
+
+
+    def first_part_of_the_game(self) :
+
+        while self._gameboard.get_number_of_pawns() != 8 :
+
+            print(game._gameboard.get_copy_of_gameBoard())
+
+            self.__add_one_move()
+
+            print(f"Move : {self.get_number_of_move()}")
+            
+            print("Joueur 1")
+            
+            self.first_part_call_play(self._player1.get_type(), 1)
+
+
+            # Check win condition
+
+            # if self.actual_number_of_pawns >= 7 :
+            #     if self.check_win_condition(last_move) is True :
+            #         print(f"Move : {self.move}")
+            #         self.show_board()
+            #         print("Joueur 1")
+            #         print("GAGNÉ !!!!!!!!!!!!!")
+            #         return True
+
+
+
+            print(game._gameboard.get_copy_of_gameBoard())
+
+            self.__add_one_move()
+
+            print(f"Move : {self.get_number_of_move()}")
+            
+            print("Joueur 2")
+
+            self.first_part_call_play(self._player2.get_type(), 2)
+            # Check win condition
+
+
+            # if self.actual_number_of_pawns >= 7 :
+            #     if self.check_win_condition(last_move) is True :
+            #         print(f"Move : {self.move}")
+            #         self.show_board()
+            #         print("Joueur 1")
+            #         print("GAGNÉ !!!!!!!!!!!!!")
+            #         return True
+        
+
+        print("Tous les pions ont été placés")
+
+
+    def first_part_call_play(self, player_type, player_number) :
+
+        if player_type == "Ai" :
+            self.first_part_ai_play(self, player_number)
+
+        else :
+            self.first_part_human_play(self, player_number)
+
+
+
+    def first_part_ai_play(self, player_number) :
+
+        if player_number == 1 :
+            emplacement = int(self._player1._next_state_place_pawn(self._gameboard))
+            # self.place_pawns(emplacement, self._player1.get_id())
+            return emplacement
+        
+        else :
+
+    
+
+    # def first_part_human_play(self, player_id) :
+
+    #     while True :
+    #         emplacement = self.ask_player_emplacement()
+
+    #         if self.check_if_empty(emplacement) :
+    #             self.player1.place_pawns(emplacement)
+    #             self.actual_number_of_pawns+=1
+    #             break 
+
+    #     return emplacement
+        
 
 
 
@@ -77,15 +203,16 @@ game = Game()
 # player1 = Player()
 # player2 = Player()
 # ai1 = Ai()
-# ai2 = British_museum()
+ai2 = British_museum()
+ai3 = British_museum()
 
 # print(player1.get_id())
 # print(player1.get_type())
 
 print(game._gameboard.get_copy_of_gameBoard())
-print(game.start_game())
-print(game._player1.get_name())
-print(game._player2)
+game.start_game(ai2, ai3)
+# print(game._player1.get_name())
+# print(game._player2)
 # print(ai2.get_id())
 
 # print(ai2._next_state_place_pawn(game.gameboard))

@@ -10,7 +10,7 @@ class Player:
         Player.compteur_id += 2
         
         self.__id = Player.compteur_id
-        self.__type = "Humain"
+        self.__type = "Human"
 
 
     def get_type(self):
