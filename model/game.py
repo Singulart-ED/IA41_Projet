@@ -29,7 +29,7 @@ class Game:
 
 
     def get_number_of_move(self) :
-        return self.move
+        return self.__move
 
     
     def __set_player(self, player, bool) :
@@ -77,11 +77,10 @@ class Game:
 
 
         print("La partie commence !!")
-        
+
+        self.first_part_of_the_game()
 
         
-        last_move = 0
-
         # Place les 4 pions de chaque joueur
 
 
@@ -134,6 +133,7 @@ class Game:
             #         print("GAGNÉ !!!!!!!!!!!!!")
             #         return True
         
+        print(game._gameboard.get_copy_of_gameBoard())
 
         print("Tous les pions ont été placés")
 
@@ -141,35 +141,46 @@ class Game:
     def first_part_call_play(self, player_type, player_number) :
 
         if player_type == "Ai" :
-            self.first_part_ai_play(self, player_number)
+            self.first_part_ai_play(player_number)
 
         else :
-            self.first_part_human_play(self, player_number)
+            self.first_part_human_play(player_number)
 
 
 
+    # Utiliser les vérification de rules 
+    # Faire en sorte de boucler tant que la valeur n'est pas bonne 
+    # !!!!!!!!!!!!!!!!!!!!!!!!
     def first_part_ai_play(self, player_number) :
 
         if player_number == 1 :
             emplacement = int(self._player1._next_state_place_pawn(self._gameboard))
-            # self.place_pawns(emplacement, self._player1.get_id())
-            return emplacement
+
+            # authorize_place_pawn(gameboard, player1_id, player2_id, element, id):
+
+            if self._rules.authorize_place_pawn(self._gameboard, self._player1.get_id(), self._player2.get_id(), emplacement, self._player1.get_id()) :
+                self._gameboard.set_element_in_gameboard(emplacement, self._player1.get_id())
         
         else :
+            emplacement = int(self._player2._next_state_place_pawn(self._gameboard))
+
+            if self._rules.authorize_place_pawn(self._gameboard, self._player2.get_id(), self._player1.get_id(), emplacement, self._player2.get_id()) :
+                self._gameboard.set_element_in_gameboard(emplacement, self._player2.get_id())
 
     
 
-    # def first_part_human_play(self, player_id) :
+    def first_part_human_play(self, player_id) :
+        pass
 
-    #     while True :
-    #         emplacement = self.ask_player_emplacement()
+        # while True :
+        #     emplacement = self.ask_player_emplacement()
 
-    #         if self.check_if_empty(emplacement) :
-    #             self.player1.place_pawns(emplacement)
-    #             self.actual_number_of_pawns+=1
-    #             break 
+        #     if self.check_if_empty(emplacement) :
+        #         self.player1.place_pawns(emplacement)
+        #         self.actual_number_of_pawns+=1
+        #         break 
 
-    #     return emplacement
+        # return emplacement
         
 
 
@@ -209,7 +220,7 @@ ai3 = British_museum()
 # print(player1.get_id())
 # print(player1.get_type())
 
-print(game._gameboard.get_copy_of_gameBoard())
+# print(game._gameboard.get_copy_of_gameBoard())
 game.start_game(ai2, ai3)
 # print(game._player1.get_name())
 # print(game._player2)

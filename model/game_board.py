@@ -8,7 +8,7 @@ class GameBoard:
         self.__gameBoard = np.array(
             [[0, 0, 0, 0, 0], 
             [0, 0, 0, 0, 0], 
-            [0, 0, 2, 0, 0], 
+            [0, 0, 0, 0, 0], 
             [0, 0, 0, 0, 0], 
             [0, 0, 0, 0, 0]])
 
@@ -127,6 +127,11 @@ class GameBoard:
     def __set_value(self, element, id) :
         x, y = self.element_to_coordinates(element)
         self.__gameBoard[x][y] = id
+
+
+    def set_element_in_gameboard(self, element, id):
+        self.__set_value(element, id) 
+        
 
 
     def get_copy_of_gameBoard(self) :
