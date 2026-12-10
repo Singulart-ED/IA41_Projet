@@ -40,6 +40,13 @@ class Game:
             self._player2 = player
 
 
+    def playing_player(self) :
+
+        if self.get_number_of_move() % 2 != 0 :
+            return self._player1
+        else :
+            return self._player2
+
     # Soit je lance une partie et je donne les joueur en paramètres
     # Soit je lance une partie sans paramètre et on me demande pour les 2 joueurs qui joue
 
@@ -70,13 +77,15 @@ class Game:
 
         # Début de la partie
 
-        print(self._player1.get_name())
-        print(self._player2.get_name())
+        # print(self._player1.get_name())
+        # print(self._player2.get_name())
 
 
 
 
         print("La partie commence !!")
+
+        self.__add_one_move()
 
         self.first_part_of_the_game()
 
@@ -88,84 +97,100 @@ class Game:
 
     def first_part_of_the_game(self) :
 
+
+
+    # Tant que pions !=8
+    #   Affiche le Joueur qui doit jouer
+    #   Affiche le tour
+    #   Afficher board
+    
+    #   boolPawnPlace = False
+    #   Tant que Joueur n'a pas placé un pion / boolPawnPlace == False
+    #     Joueur doit placer pion
+    #       Check si Joueur est Ai ou Human
+    #         Si humain :
+    #           Demande un emplacement au Joueur
+    #         Si Ai :
+    #           Ai retourne un emplacement
+    #       check si emplacement est authorisé
+    #         Si oui :
+    #           boolPawnPlace = True
+    #           place le pion
+    #           Ajouter un au tour
+    #           Check win condition
+
         while self._gameboard.get_number_of_pawns() != 8 :
 
-            print(game._gameboard.get_copy_of_gameBoard())
-
-            self.__add_one_move()
 
             print(f"Move : {self.get_number_of_move()}")
-            
-            print("Joueur 1")
-            
-            self.first_part_call_play(self._player1.get_type(), 1)
 
 
-            # Check win condition
-
-            # if self.actual_number_of_pawns >= 7 :
-            #     if self.check_win_condition(last_move) is True :
-            #         print(f"Move : {self.move}")
-            #         self.show_board()
-            #         print("Joueur 1")
-            #         print("GAGNÉ !!!!!!!!!!!!!")
-            #         return True
-
+            if self.get_number_of_move() % 2 != 0 :
+                print("Tour de joueur 1")
+            else :
+                print("Tour de joueur 2")
 
 
             print(game._gameboard.get_copy_of_gameBoard())
 
-            self.__add_one_move()
+            boolPawnPlace = False
 
-            print(f"Move : {self.get_number_of_move()}")
-            
-            print("Joueur 2")
+            playing_player = self.playing_player()
 
-            self.first_part_call_play(self._player2.get_type(), 2)
-            # Check win condition
+            while boolPawnPlace is False :
 
+                element = self.first_part_call_play(playing_player.get_type(), 1)
 
-            # if self.actual_number_of_pawns >= 7 :
-            #     if self.check_win_condition(last_move) is True :
-            #         print(f"Move : {self.move}")
-            #         self.show_board()
-            #         print("Joueur 1")
-            #         print("GAGNÉ !!!!!!!!!!!!!")
-            #         return True
+                boolAuthorize = self._rules.authorize_place_pawn(self._gameboard, self._player1.get_id(), self._player2.get_id(), element, playing_player.get_id())
+
+                if boolAuthorize is True :
+
+                    self._gameboard.set_element_in_gameboard(element, playing_player.get_id())
+                    self.__add_one_move()
+                    boolPawnPlace = True
+
+                    print(" ")
+
+                    print("Pion joué :")
+                    print(game._gameboard.get_copy_of_gameBoard())
+
+                    print(" ")
+                    
+
+                    # Check win condition
+    
+                    # if self.actual_number_of_pawns >= 7 :
+                    #     if self.check_win_condition(last_move) is True :
+                    #         print(f"Move : {self.move}")
+                    #         self.show_board()
+                    #         print("Joueur 1")
+                    #         print("GAGNÉ !!!!!!!!!!!!!")
+                    #         return True
+                    
+
+                else:
+                    print("Emplacement non valide, recommencer")
+
         
-        print(game._gameboard.get_copy_of_gameBoard())
-
         print("Tous les pions ont été placés")
 
 
     def first_part_call_play(self, player_type, player_number) :
 
         if player_type == "Ai" :
-            self.first_part_ai_play(player_number)
+            return self.first_part_ai_play(player_number)
 
         else :
-            self.first_part_human_play(player_number)
+            return self.first_part_human_play(player_number)
 
 
 
-    # Utiliser les vérification de rules 
-    # Faire en sorte de boucler tant que la valeur n'est pas bonne 
-    # !!!!!!!!!!!!!!!!!!!!!!!!
     def first_part_ai_play(self, player_number) :
 
         if player_number == 1 :
-            emplacement = int(self._player1._next_state_place_pawn(self._gameboard))
-
-            # authorize_place_pawn(gameboard, player1_id, player2_id, element, id):
-
-            if self._rules.authorize_place_pawn(self._gameboard, self._player1.get_id(), self._player2.get_id(), emplacement, self._player1.get_id()) :
-                self._gameboard.set_element_in_gameboard(emplacement, self._player1.get_id())
-        
+            return int(self._player1._next_state_place_pawn(self._gameboard))
         else :
-            emplacement = int(self._player2._next_state_place_pawn(self._gameboard))
-
-            if self._rules.authorize_place_pawn(self._gameboard, self._player2.get_id(), self._player1.get_id(), emplacement, self._player2.get_id()) :
-                self._gameboard.set_element_in_gameboard(emplacement, self._player2.get_id())
+            return int(self._player2._next_state_place_pawn(self._gameboard))
 
     
 
@@ -185,24 +210,6 @@ class Game:
 
 
 
-    # À modifier, il ne devrait y avoir qu'une seule fonction qui vient de l'objet rule qui vérifie tout et rien d'autre dans l'objet gameBoard    
-    # def place_pawns(self, element, id):
-    #     if self.player1.id == id or self.player2.id == id :
-    #         if self.check_if_element_is_valid(element) :
-    #             if self.actual_number_of_pawns < self.max_number_of_pawns :
-    #                 if self.check_if_empty(element) :
-    #                     if self.player1.id == id and self.player1_number_of_pawns_placed < self.max_number_of_pawns_per_player :
-    #                         self.__set_value(element, id)
-
-    #                     if self.player2.id == id and self.player2_number_of_pawns_placed < self.max_number_of_pawns_per_player :
-    #                         self.__set_value(element, id)
-
-    #                 else :
-    #                     print("Un pion est déjà sur cette case")
-    #             else :
-    #                 print("Nombre de pions max atteint")
-    #     else :
-    #         print("Joueur non valide")
  
 
 game = Game()
