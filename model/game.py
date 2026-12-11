@@ -288,11 +288,15 @@ class Game:
 
     def second_part_ai_play(self, player_id) :
 
-        if self._player1.get_id() == player_id :
-            return int(self._player1._next_state_move_pawn(self._gameboard))
-        else :
-            return int(self._player2._next_state_move_pawn(self._gameboard))
+        from_element = 0
+        to_element = 0
 
+        if self._player1.get_id() == player_id :
+            from_element, to_element = self._player1._next_state_move_pawn(self._gameboard)
+        else :
+            from_element, to_element = self._player2._next_state_move_pawn(self._gameboard)
+
+        return int(from_element), int(to_element)
     
 
     def second_part_human_play(self) :
@@ -362,8 +366,8 @@ ai3 = British_museum()
 # print(game._gameboard.get_copy_of_gameBoard())
 # game.start_game(player1, ai2)
 # game.start_game(player1, player2)
-game.start_game(ai2, player2)
-# game.start_game(ai2, ai3)
+# game.start_game(ai2, player2)
+game.start_game(ai2, ai3)
 # print(game._player1.get_name())
 # print(game._player2)
 # print(ai2.get_id())
