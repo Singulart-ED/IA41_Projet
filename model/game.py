@@ -22,8 +22,6 @@ class Game:
         self.__move = 0
 
 
-
-
     def __add_one_move(self) :
         self.__move+=1
 
@@ -47,9 +45,9 @@ class Game:
         else :
             return self._player2
 
+
     # Soit je lance une partie et je donne les joueur en paramètres
     # Soit je lance une partie sans paramètre et on me demande pour les 2 joueurs qui joue
-
     def start_game(self,player1=None, player2=None) :
 
         # Partie qui vérifie si player 1 et 2 sont données en paramètre
@@ -76,13 +74,6 @@ class Game:
 
 
         # Début de la partie
-
-        # print(self._player1.get_name())
-        # print(self._player2.get_name())
-
-
-
-
         print("La partie commence !!")
 
         self.__add_one_move()
@@ -96,11 +87,7 @@ class Game:
             return True
 
 
-
-
     def first_part_of_the_game(self) :
-
-
 
     # Tant que pions !=8
     #   Affiche le Joueur qui doit jouer
@@ -122,18 +109,14 @@ class Game:
     #           Ajouter un au tour
     #           Check win condition
 
-
         while self._gameboard.get_number_of_pawns() != 8 :
 
-
             print(f"Move : {self.get_number_of_move()}")
-
 
             if self.get_number_of_move() % 2 != 0 :
                 print("Tour de joueur 1")
             else :
                 print("Tour de joueur 2")
-
 
             print(game._gameboard.get_copy_of_gameBoard())
 
@@ -167,9 +150,9 @@ class Game:
 
                 else:
                     print("Emplacement non valide, recommencer")
-
         
         print("Tous les pions ont été placés")
+        print(" ")
 
 
     def use_check_win_condition(self, last_move):
@@ -197,7 +180,6 @@ class Game:
             return self.first_part_human_play()
 
 
-
     def first_part_ai_play(self, player_id) :
 
         if self._player1.get_id() == player_id :
@@ -205,41 +187,22 @@ class Game:
         else :
             return int(self._player2._next_state_place_pawn(self._gameboard))
 
-    
 
     def first_part_human_play(self) :
 
         return self.ask_player_emplacement()
-        
-
-    def ask_player_emplacement(self) :
-        while True:
-            userInput = input('Entrez une case entre 1 et 25 : ')
-            try:
-                value = int(userInput)
-                if self._rules.check_if_element_is_valid(value) :
-                    break
-            except ValueError:
-                print("Case non valide")
-        return value
-
-
 
 
     def second_part_of_the_game(self) :
-		# Mettre  Pour les IA les checks pour vérifier que leurs mouves sont valides !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
         while True :
 
-
             print(f"Move : {self.get_number_of_move()}")
-
 
             if self.get_number_of_move() % 2 != 0 :
                 print("Tour de joueur 1")
             else :
                 print("Tour de joueur 2")
-
 
             print(game._gameboard.get_copy_of_gameBoard())
 
@@ -252,7 +215,7 @@ class Game:
                 from_element, to_element = self.second_part_call_play(playing_player.get_type(), playing_player.get_id())
 
                 boolAuthorize = self._rules.authorize_move_pawn(self._gameboard, from_element, to_element, playing_player.get_id())
-
+                
                 if boolAuthorize is True :
 
                     self._gameboard.set_element_in_gameboard(from_element, 0)
@@ -271,7 +234,6 @@ class Game:
                         return True
 
                     self.__add_one_move()
-
                 else:
                     print("Emplacement non valide, recommencer")
 
@@ -283,7 +245,6 @@ class Game:
 
         else :
             return self.second_part_human_play()
-
 
 
     def second_part_ai_play(self, player_id) :
@@ -301,21 +262,27 @@ class Game:
 
     def second_part_human_play(self) :
 
-        while True :
-            print("From")
+        # while True :
+        #     print("From")
 
-            from_element = self.ask_player_emplacement()
+        #     from_element = self.ask_player_emplacement()
 
-            if self._rules.check_own_pawn(self._gameboard, from_element, self.player1.id) and self._rules.check_if_pawn_can_move(self._gameboard ,from_element) :
-                break
+        #     if self._rules.check_own_pawn(self._gameboard, from_element, self.playing_player().get_id()) and self._rules.check_if_pawn_can_move(self._gameboard ,from_element) :
+        #         break
         
-        while True :
-            print("To")
+        # while True :
+        # print("To")
 
-            to_element = self.ask_player_emplacement()
+        #     to_element = self.ask_player_emplacement()
 
-            if self._rules.check_if_empty(self._gameboard, to_element) and self._rules.check_if_move_is_valid(self._gameboard, from_element, to_element) :
-                break
+        #     if self._rules.check_if_empty(self._gameboard, to_element) and self._rules.check_if_move_is_valid(self._gameboard, from_element, to_element) :
+        #         break
+
+        print("Déplacer le pion de la case")
+        from_element = self.ask_player_emplacement()
+
+        print("Vers la case")
+        to_element = self.ask_player_emplacement()
 
         return from_element, to_element
         
@@ -365,9 +332,9 @@ ai3 = British_museum()
 
 # print(game._gameboard.get_copy_of_gameBoard())
 # game.start_game(player1, ai2)
-# game.start_game(player1, player2)
+game.start_game(player1, player2)
 # game.start_game(ai2, player2)
-game.start_game(ai2, ai3)
+# game.start_game(ai2, ai3)
 # print(game._player1.get_name())
 # print(game._player2)
 # print(ai2.get_id())
