@@ -8,9 +8,9 @@ class GameBoard:
         self.__gameBoard = np.array(
             [[0, 0, 0, 0, 0], 
             [0, 0, 0, 0, 0], 
+            [0, 0, 1, 0, 0], 
             [0, 0, 0, 0, 0], 
-            [0, 0, 0, 0, 0], 
-            [0, 0, 0, 0, 0]])
+            [5, 0, 0, 3, 0]])
 
 
     def element_to_coordinates(self, element) :
@@ -133,7 +133,6 @@ class GameBoard:
         self.__set_value(element, id) 
         
 
-
     def get_copy_of_gameBoard(self) :
         return np.array(self.__gameBoard, copy=True)  
 
@@ -171,15 +170,23 @@ class GameBoard:
     def get_number_of_pawns_of_a_player(self, id):
         return len(self.get_all_locations_of_value(id))
 
+
     def get_number_of_pawns(self):
         return 25 - len(self.get_all_locations_of_value(0))
 
 
+    def get_all_id_in_gameboard (self):
+        arrayOfLocation = np.empty((0), dtype='int16')
+        for x in range(self.__gameBoard.shape[0]):
+            for y in range(self.__gameBoard.shape[1]):
+                if self.__gameBoard[x, y] != 0 and self.__gameBoard[x, y] not in arrayOfLocation:
+                    arrayOfLocation = np.append(arrayOfLocation, self.__gameBoard[x, y])
+        return arrayOfLocation
 
 
 
-
-gameboard = GameBoard()
+# gameboard = GameBoard()
+# print(gameboard.get_all_id_in_gameboard())
 
 # print(gameboard.get_gameBoard())
 # print(gameboard.get_element_from_element(1))

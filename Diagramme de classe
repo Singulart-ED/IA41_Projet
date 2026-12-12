@@ -24,8 +24,8 @@ show_winner()	Afficher le gagnant
 
 class Game {
 
- -gameboard : GameBoard Object
- -rules : Rules Object
+ -gameboard : Object
+ -rules : Object
  -player1 : Player ou Ai
  -player2 : Player ou Ai
  -number_of_move : int
@@ -34,14 +34,22 @@ class Game {
  +get_number_of_move() : int
 
  +start(player1=None : Objet, player2=None : Objet) : void
- -set_player1() : Player() ou Ai()
- -set_player2() : Player() ou Ai()
+ -set_player(player : Object, bool : bool True = player1, False = player2) : Player() ou Ai()
 
- 'Pour faire toute la partie dans start qui est le placement des 8 pions
- first_part_of_the_game() : void
+ +playing_player() : player1 ou player2 Objet
+
+ first_part_of_the_game() : bool
+ first_part_call_play(player_type : Object, player_id : int) : int
+ first_part_ai_play(player_id : int) : int
+ first_part_human_play() : int
  
- 'Pour faire toute la partie dans start qui est après le placement des 8 pions
- second_part_of_the_game() : void
+ +second_part_of_the_game() : bool
+ second_part_call_play(player_type : Object, player_id : int) : array int
+ second_part_ai_play(player_id : int) : array int
+ second_part_human_play() : array int
+ 
+ ask_player_emplacement() : int
+ +use_check_win_condition(last_move : int) : bool
 
  place_pawn(to : int) : void
  move_pawn(from : int, to : int) : void
@@ -55,6 +63,8 @@ class GameBoard {
  -gameboard : array[][]
 
  -set_value(x : int,y : int) : void
+
+ +set_element_in_gameboard(x : int,y : int) : void
  +get_copy_of_gameBoard() : array[][]
 
  +coordonates_to_element(x : int,y : int) : int
@@ -94,7 +104,7 @@ class Rules {
 
 class Player {
  -type : string "Humain"
- -id : unique int impair
+ {static} -id : unique int impair
  
  +get_type() : string
  +get_id() : int
@@ -102,13 +112,13 @@ class Player {
 
 abstract class Ai {
  #type : string "Ai"
- #id : unique int pair
+ {static} #id : unique int pair
  
  +get_type() : string
  +get_id() : int
  
- #next_state_place_pawn(gameboard : Object, rules Object) : int position
- #next_state_move_pawn(gameboard : Object, rules Object) : int from, int to 
+ {abstract} #next_state_place_pawn(gameboard : Object, rules Object) : int position
+ {abstract} #next_state_move_pawn(gameboard : Object, rules Object) : int from, int to 
  #next_state_for_a_pawn(gameboard : Object, rules Object, element : int) : array
 }
 
@@ -120,8 +130,6 @@ class British_museum {
 
  #next_state_place_pawn(gameboard : Object, rules Object) : int position
  #next_state_move_pawn(gameboard : Object, rules Object) : int from, int to 
- random(array_of_possibilities : array[]) : ?, une valeur, une position
-
 }
 
 
