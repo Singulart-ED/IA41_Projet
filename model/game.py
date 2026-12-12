@@ -4,6 +4,7 @@ from rules import Rules
 from player import Player
 from ai import Ai
 from british_museum import British_museum
+from min_max import Min_max
  
 
 
@@ -314,12 +315,18 @@ player2 = Player()
 ai2 = British_museum()
 ai3 = British_museum()
 
+ai4= Min_max()
+
+print(ai4.get_id())
+
+print(ai4.check_rows_for_points(game._gameboard, game._gameboard.get_location_of_all_pawns_of_a_player(ai4.get_id())))
+
 # print(player1.get_id())
 # print(player1.get_type())
 
 # print(game._gameboard.get_copy_of_gameBoard())
 # game.start_game(player1, ai2)
-game.start_game(player1, player2)
+# game.start_game(player1, player2)
 # game.start_game(ai2, player2)
 # game.start_game(ai2, ai3)
 # print(game._player1.get_name())

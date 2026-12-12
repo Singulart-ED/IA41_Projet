@@ -128,17 +128,16 @@ class Ai:
     # La fonction prend en paramètre l'id du joueur qui se fait calculer
     def pawns_evaluation_for_a_player(self, gameboard : GameBoard, player_id) :
 
-    # +2,000 points for a move that won the game 
+    # +100_000 points for a move that won the game 
 
-    # +800 points for a move preventing the opponent from winning the game 
-
-    # +100 points for a move creating three in a row, column, square, or diagonal 
-
+    
     # +5 points * number of empty deplacement around a pawn 
 
-    # +10 points for a move creating two in a row, column, square, or diagonal 
 
+    # +100 points for a move creating three in a row, column, square, or diagonal 
+    # +10 points for a move creating two in a row, column, square, or diagonal 
     # +1 point for a move creating one in a row, column, square, or diagonal 
+    # +50 si pour chaque pion qui se suivent
 
 
     #  Pour la diagonale seulement dans les diagonales de minimum 4 emplacement !!!!!!!!!!!!
@@ -146,7 +145,7 @@ class Ai:
     # Prend un gameboard et me renvoie la valeur de l'évaluation pour un joueur
     # Il faut un minimum un pion 
     # Regarder le nombre d'id dans le gameboard
-
+    # faire attention au carré pour ne pas le compter 2 fois
 
         number_of_pawns = gameboard.get_number_of_pawns_of_a_player(player_id)
 
@@ -156,12 +155,56 @@ class Ai:
         else :
             return 0
 
+    
+    def check_rows_for_points(self, gameboard: GameBoard, array_of_pawns_adress) :
+
+        player_value = 0
+
+        if np.any((array_of_pawns_adress >= 1) & (array_of_pawns_adress <= 5)) :
+            array = gameboard.get_a_row_from_gameboard(0)
+            player_value += self.return_points_in_a_array(array)
+        
+        if np.any((array_of_pawns_adress >= 6) & (array_of_pawns_adress <= 10)) :
+            array = gameboard.get_a_row_from_gameboard(1)
+            player_value += self.return_points_in_a_array(array)
+
+        if np.any((array_of_pawns_adress >= 11) & (array_of_pawns_adress <= 15)) :
+            array = gameboard.get_a_row_from_gameboard(2)
+            player_value += self.return_points_in_a_array(array)
+
+        if np.any((array_of_pawns_adress >= 16) & (array_of_pawns_adress <= 20)) :
+            array = gameboard.get_a_row_from_gameboard(3)
+            player_value += self.return_points_in_a_array(array)
+
+        if np.any((array_of_pawns_adress >= 21) & (array_of_pawns_adress <= 25)) :
+            array = gameboard.get_a_row_from_gameboard(4)
+            player_value += self.return_points_in_a_array(array)
+
+        return player_value
+
+
+    def return_points_in_a_array(self, array_of_paws) :
+
+        player_value = 0
+        count = 0
+        number = 0
+        
+        for x in array_of_paws:
+            if x == self.get_id() :
+                number +=1
+                print(x)
+
+        return 1
+
+
+# ai = Ai()
+
+# a = np.array([1, 2,10])
+
+# ai.check_rows_for_points("", a)
 
 
 
-
-
-# a = np.array([1, 2, 3, 4, 5, 6, 7, 8, 9])
 
 
 # index = [np.where(a == 9)]
