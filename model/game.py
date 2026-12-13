@@ -310,25 +310,28 @@ class Game:
 game = Game()
 
 player1 = Player()
-player2 = Player()
+# player2 = Player()
 # ai1 = Ai()
 # ai2 = British_museum()
 ai3 = British_museum()
 
-ai4= Min_max()
+game.start_game(player1, ai3)
 
-print(ai4.get_id())
-print(game._gameboard.get_copy_of_gameBoard())
-array_of_pawn = game._gameboard.get_location_of_all_pawns_of_a_player(ai4.get_id())
-# ai4.check_diagonals_for_points(game._gameboard, array_of_pawn)
-# ai4.check_squares_for_points(game._gameboard, array_of_pawn)
-ai4.pawns_evaluation(game._gameboard)
+# ai4= Min_max()
+
+# print(ai4.get_id())
+# print(game._gameboard.get_copy_of_gameBoard())
+# array_of_pawn = game._gameboard.get_location_of_all_pawns_of_a_player(ai4.get_id())
+# # ai4.check_diagonals_for_points(game._gameboard, array_of_pawn)
+# # ai4.check_squares_for_points(game._gameboard, array_of_pawn)
+# ai4.pawns_evaluation(game._gameboard)
 
 # print(ai4.check_rows_for_points(game._gameboard, game._gameboard.get_location_of_all_pawns_of_a_player(ai4.get_id())))
 # print(ai4.check_columns_for_points(game._gameboard, game._gameboard.get_location_of_all_pawns_of_a_player(ai4.get_id())))
 
 # print(player1.get_id())
 # print(player1.get_type())
+
 
 # print(game._gameboard.get_copy_of_gameBoard())
 # game.start_game(player1, ai2)
