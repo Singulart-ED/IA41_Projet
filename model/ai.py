@@ -182,8 +182,8 @@ class Ai:
 # Formation	Nombre de possibilités
 # Alignements horizontaux de 4 cases 10 OK
 # Alignements verticaux de 4 cases	10 OK
-# Alignements diagonaux de 4 cases	8
-# Carrés de 2 × 2	16
+# Alignements diagonaux de 4 cases	8 OK
+# Carrés de 2 × 2	16  OK
 # Total	44
 
     
@@ -219,42 +219,40 @@ class Ai:
         player_value = 0
 
         emplacement = [1, 6, 11, 16, 21]
-        arry_of_bool = np.isin(array_of_pawns_adress, emplacement)
-        if np.any(arry_of_bool) :
+        array_of_bool = np.isin(array_of_pawns_adress, emplacement)
+        if np.any(array_of_bool) :
             array_of_5 = gameboard.get_a_column_from_gameboard(0)
             player_value += self.take_array_of_5_return_points(array_of_5)
 
         
         emplacement = [2, 7, 12, 17, 22]
-        arry_of_bool = np.isin(array_of_pawns_adress, emplacement)
-        if np.any(arry_of_bool) :
+        array_of_bool = np.isin(array_of_pawns_adress, emplacement)
+        if np.any(array_of_bool) :
             array_of_5 = gameboard.get_a_column_from_gameboard(1)
             player_value += self.take_array_of_5_return_points(array_of_5)
 
 
         emplacement = [3, 8, 13, 18, 23]
-        arry_of_bool = np.isin(array_of_pawns_adress, emplacement)
-        if np.any(arry_of_bool) :   
+        array_of_bool = np.isin(array_of_pawns_adress, emplacement)
+        if np.any(array_of_bool) :   
             array_of_5 = gameboard.get_a_column_from_gameboard(2)
             player_value += self.take_array_of_5_return_points(array_of_5)
 
 
         emplacement = [4, 9, 14, 19, 24]
-        arry_of_bool = np.isin(array_of_pawns_adress, emplacement)
-        if np.any(arry_of_bool) :   
+        array_of_bool = np.isin(array_of_pawns_adress, emplacement)
+        if np.any(array_of_bool) :   
             array_of_5 = gameboard.get_a_column_from_gameboard(3)
             player_value += self.take_array_of_5_return_points(array_of_5)
 
 
         emplacement = [5, 10, 15, 20, 25]
-        arry_of_bool = np.isin(array_of_pawns_adress, emplacement)
-        if np.any(arry_of_bool) :   
+        array_of_bool = np.isin(array_of_pawns_adress, emplacement)
+        if np.any(array_of_bool) :   
             array_of_5 = gameboard.get_a_column_from_gameboard(4)
             player_value += self.take_array_of_5_return_points(array_of_5)
 
         return player_value
-
-
 
 
     def check_diagonals_for_points(self, gameboard: GameBoard, array_of_pawns_adress) :
@@ -264,24 +262,24 @@ class Ai:
         # top left diagonals 
 
         emplacement1 = [2, 8, 14, 20]
-        arry_of_bool = np.isin(array_of_pawns_adress, emplacement1)
-        if np.any(arry_of_bool) :
+        array_of_bool = np.isin(array_of_pawns_adress, emplacement1)
+        if np.any(array_of_bool) :
             x, y = gameboard.element_to_coordinates(2)
             array_of_4 = gameboard.get_top_left_diagonal_from_gameboard(x, y)
             player_value += self.return_points_in_a_array(array_of_4)
 
 
         emplacement2 = [1, 7, 13, 19, 25]
-        arry_of_bool = np.isin(array_of_pawns_adress, emplacement2)
-        if np.any(arry_of_bool) :
+        array_of_bool = np.isin(array_of_pawns_adress, emplacement2)
+        if np.any(array_of_bool) :
             x, y = gameboard.element_to_coordinates(1)
             array_of_5 = gameboard.get_top_left_diagonal_from_gameboard(x, y)
             player_value += self.take_array_of_5_return_points(array_of_5)
 
 
         emplacement3 = [6, 12, 18, 24]
-        arry_of_bool = np.isin(array_of_pawns_adress, emplacement3)
-        if np.any(arry_of_bool) :
+        array_of_bool = np.isin(array_of_pawns_adress, emplacement3)
+        if np.any(array_of_bool) :
             x, y = gameboard.element_to_coordinates(6)
             array_of_4 = gameboard.get_top_left_diagonal_from_gameboard(x, y)
             player_value += self.return_points_in_a_array(array_of_4)
@@ -289,32 +287,105 @@ class Ai:
 
         # top right diagonals 
         emplacement4 = [4, 8, 12, 16]
-        arry_of_bool = np.isin(array_of_pawns_adress, emplacement4)
-        if np.any(arry_of_bool) :
+        array_of_bool = np.isin(array_of_pawns_adress, emplacement4)
+        if np.any(array_of_bool) :
             x, y = gameboard.element_to_coordinates(4)
             array_of_4 = gameboard.get_top_right_diagonal_from_gameboard(x, y)
             player_value += self.return_points_in_a_array(array_of_4)
             
         emplacement5 = [5, 9, 13, 17, 21]
-        arry_of_bool = np.isin(array_of_pawns_adress, emplacement5)
-        if np.any(arry_of_bool) :
+        array_of_bool = np.isin(array_of_pawns_adress, emplacement5)
+        if np.any(array_of_bool) :
             x, y = gameboard.element_to_coordinates(5)
             array_of_5 = gameboard.get_top_right_diagonal_from_gameboard(x, y)
             player_value += self.take_array_of_5_return_points(array_of_5)
 
 
         emplacement6 = [10, 14, 18, 22]
-        arry_of_bool = np.isin(array_of_pawns_adress, emplacement6)
-        if np.any(arry_of_bool) :
+        array_of_bool = np.isin(array_of_pawns_adress, emplacement6)
+        if np.any(array_of_bool) :
             x, y = gameboard.element_to_coordinates(10)
             array_of_4 = gameboard.get_top_right_diagonal_from_gameboard(x, y)
             player_value += self.return_points_in_a_array(array_of_4)
 
         return player_value
 
+
+    def check_squares_for_points(self, gameboard: GameBoard, array_of_pawns_adress) :
+        player_value = 0
+        
+        # Première rangée (lignes 1 et 2)
+        emplacement1 = [1, 2, 6, 7]
+        player_value += self.take_emplacement_return_value_if_contain_adress_of_pawn(gameboard, array_of_pawns_adress, emplacement1)
+
+        emplacement2 = [2, 3, 7, 8]
+        player_value += self.take_emplacement_return_value_if_contain_adress_of_pawn(gameboard, array_of_pawns_adress, emplacement2)
+
+        emplacement3 = [3, 4, 8, 9]
+        player_value += self.take_emplacement_return_value_if_contain_adress_of_pawn(gameboard, array_of_pawns_adress, emplacement3)
+
+        emplacement4 = [4, 5, 9, 10]
+        player_value += self.take_emplacement_return_value_if_contain_adress_of_pawn(gameboard, array_of_pawns_adress, emplacement4)
+
+        # Deuxième rangée (lignes 2 et 3)
+        emplacement5 = [6, 7, 11, 12]
+        player_value += self.take_emplacement_return_value_if_contain_adress_of_pawn(gameboard, array_of_pawns_adress, emplacement5)
+
+        emplacement6 = [7, 8, 12, 13]
+        player_value += self.take_emplacement_return_value_if_contain_adress_of_pawn(gameboard, array_of_pawns_adress, emplacement6)
+
+        emplacement7 = [8, 9, 13, 14]
+        player_value += self.take_emplacement_return_value_if_contain_adress_of_pawn(gameboard, array_of_pawns_adress, emplacement7)
+
+        emplacement8 = [9, 10, 14, 15]
+        player_value += self.take_emplacement_return_value_if_contain_adress_of_pawn(gameboard, array_of_pawns_adress, emplacement8)
+
+        # Troisième rangée (lignes 3 et 4)
+        emplacement9 = [11, 12, 16, 17]
+        player_value += self.take_emplacement_return_value_if_contain_adress_of_pawn(gameboard, array_of_pawns_adress, emplacement9)
+
+        emplacement10 = [12, 13, 17, 18]
+        player_value += self.take_emplacement_return_value_if_contain_adress_of_pawn(gameboard, array_of_pawns_adress, emplacement10)
+
+        emplacement11 = [13, 14, 18, 19]
+        player_value += self.take_emplacement_return_value_if_contain_adress_of_pawn(gameboard, array_of_pawns_adress, emplacement11)
+
+        emplacement12 = [14, 15, 19, 20]
+        player_value += self.take_emplacement_return_value_if_contain_adress_of_pawn(gameboard, array_of_pawns_adress, emplacement12)
+
+        # Quatrième rangée (lignes 4 et 5)
+        emplacement13 = [16, 17, 21, 22]
+        player_value += self.take_emplacement_return_value_if_contain_adress_of_pawn(gameboard, array_of_pawns_adress, emplacement13)
+
+        emplacement14 = [17, 18, 22, 23]
+        player_value += self.take_emplacement_return_value_if_contain_adress_of_pawn(gameboard, array_of_pawns_adress, emplacement14)
+
+        emplacement15 = [18, 19, 23, 24]
+        player_value += self.take_emplacement_return_value_if_contain_adress_of_pawn(gameboard, array_of_pawns_adress, emplacement15)
+
+        emplacement16 = [19, 20, 24, 25]
+        player_value += self.take_emplacement_return_value_if_contain_adress_of_pawn(gameboard, array_of_pawns_adress, emplacement16)
+
+        return player_value
+
+
+    def take_emplacement_return_value_if_contain_adress_of_pawn(self, gameboard : GameBoard, array_of_pawns_adress, emplacement):
+        player_value = 0
+
+        array_of_bool = np.isin(array_of_pawns_adress, emplacement)
+        if np.any(array_of_bool) :
+            
+            array_of_4 = np.empty((4), dtype='int16')
+            array_of_4[0] = gameboard.get_element_from_element(emplacement[0])
+            array_of_4[1] = gameboard.get_element_from_element(emplacement[1])
+            array_of_4[2] = gameboard.get_element_from_element(emplacement[2])
+            array_of_4[3] = gameboard.get_element_from_element(emplacement[3])
+
+            player_value += self.return_points_in_a_array(array_of_4)
+
+        return player_value
+
     
-
-
     def take_array_of_5_return_points(self, array_of_5):
         player_value = 0
 
@@ -333,7 +404,7 @@ class Ai:
 
         return new_array1, new_array2
 
-    #Vérifier si elle contient au moins un pion adverse. Si oui, elle ne peut plus être complétée par ton joueur.
+
     # Ne prend que des tableaux de 4 valeurs
     def return_points_in_a_array(self, array_of_paws) :
 
@@ -352,21 +423,24 @@ class Ai:
         # Pour chaque formation :
         # 1. Vérifier si elle contient au moins un pion adverse. Si oui, elle ne peut plus être complétée par ton joueur.
 
-        # if array_of_paws != self.get_id()
-
         player_value = 0
-        count = 0
-        number = 0
-        print(array_of_paws)
+
+
+        array_of_bool = np.isin(array_of_paws, self.get_id())
+        if np.any(array_of_bool) :
+
+            count = 0
+            number = 0
+            print(array_of_paws)
         
-        # for x in array_of_paws:
-            # print(x)
+            for x in array_of_paws:
+                print(x)
 
-            # if x == self.get_id() :
-                # number +=1
-                # print(x)
+                # if x == self.get_id() :
+                    # number +=1
+                    # print(x)
 
-        return 0
+        return player_value
 
 
 
