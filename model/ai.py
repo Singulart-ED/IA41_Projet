@@ -140,6 +140,29 @@ class Ai:
     # +50 si pour chaque pion qui se suivent
 
 
+
+
+
+
+
+# Configuration	Score
+# 1 pion IA, 0 adversaire	+1
+# 2 pions IA, 0 adversaire	+10
+# 3 pions IA, 0 adversaire	+100
+# 4 pions IA	+100 000
+# 1 pion adversaire, 0 IA	-1
+# 2 pions adversaire, 0 IA	-10
+# 3 pions adversaire, 0 IA	-100
+# 4 pions adversaire	-100 000
+# Mobilité supplémentaire de l'IA	+1 par déplacement
+# Mobilité supplémentaire de l'adversaire	-1 par déplacement
+
+# Pour chaque formation :
+# 1. Vérifier si elle contient au moins un pion adverse. Si oui, elle ne peut plus être complétée par ton joueur.
+# 2. Compter le nombre de pions de ton joueur présents dans cette formation.
+# 3. Attribuer un score selon ce nombre.
+
+
     #  Pour la diagonale seulement dans les diagonales de minimum 4 emplacement !!!!!!!!!!!!
 
     # Prend un gameboard et me renvoie la valeur de l'évaluation pour un joueur
@@ -155,56 +178,210 @@ class Ai:
         else :
             return 0
 
+
+# Formation	Nombre de possibilités
+# Alignements horizontaux de 4 cases 10 OK
+# Alignements verticaux de 4 cases	10 OK
+# Alignements diagonaux de 4 cases	8
+# Carrés de 2 × 2	16
+# Total	44
+
     
     def check_rows_for_points(self, gameboard: GameBoard, array_of_pawns_adress) :
 
         player_value = 0
 
         if np.any((array_of_pawns_adress >= 1) & (array_of_pawns_adress <= 5)) :
-            array = gameboard.get_a_row_from_gameboard(0)
-            player_value += self.return_points_in_a_array(array)
+            array_of_5 = gameboard.get_a_row_from_gameboard(0)
+            player_value += self.take_array_of_5_return_points(array_of_5)
         
         if np.any((array_of_pawns_adress >= 6) & (array_of_pawns_adress <= 10)) :
-            array = gameboard.get_a_row_from_gameboard(1)
-            player_value += self.return_points_in_a_array(array)
+            array_of_5 = gameboard.get_a_row_from_gameboard(1)
+            player_value += self.take_array_of_5_return_points(array_of_5)
 
         if np.any((array_of_pawns_adress >= 11) & (array_of_pawns_adress <= 15)) :
-            array = gameboard.get_a_row_from_gameboard(2)
-            player_value += self.return_points_in_a_array(array)
+            array_of_5 = gameboard.get_a_row_from_gameboard(2)
+            player_value += self.take_array_of_5_return_points(array_of_5)
 
         if np.any((array_of_pawns_adress >= 16) & (array_of_pawns_adress <= 20)) :
-            array = gameboard.get_a_row_from_gameboard(3)
-            player_value += self.return_points_in_a_array(array)
+            array_of_5 = gameboard.get_a_row_from_gameboard(3)
+            player_value += self.take_array_of_5_return_points(array_of_5)
 
         if np.any((array_of_pawns_adress >= 21) & (array_of_pawns_adress <= 25)) :
-            array = gameboard.get_a_row_from_gameboard(4)
-            player_value += self.return_points_in_a_array(array)
+            array_of_5 = gameboard.get_a_row_from_gameboard(4)
+            player_value += self.take_array_of_5_return_points(array_of_5)
 
         return player_value
 
 
+    def check_columns_for_points(self, gameboard: GameBoard, array_of_pawns_adress) :
+
+        player_value = 0
+
+        emplacement = [1, 6, 11, 16, 21]
+        arry_of_bool = np.isin(array_of_pawns_adress, emplacement)
+        if np.any(arry_of_bool) :
+            array_of_5 = gameboard.get_a_column_from_gameboard(0)
+            player_value += self.take_array_of_5_return_points(array_of_5)
+
+        
+        emplacement = [2, 7, 12, 17, 22]
+        arry_of_bool = np.isin(array_of_pawns_adress, emplacement)
+        if np.any(arry_of_bool) :
+            array_of_5 = gameboard.get_a_column_from_gameboard(1)
+            player_value += self.take_array_of_5_return_points(array_of_5)
+
+
+        emplacement = [3, 8, 13, 18, 23]
+        arry_of_bool = np.isin(array_of_pawns_adress, emplacement)
+        if np.any(arry_of_bool) :   
+            array_of_5 = gameboard.get_a_column_from_gameboard(2)
+            player_value += self.take_array_of_5_return_points(array_of_5)
+
+
+        emplacement = [4, 9, 14, 19, 24]
+        arry_of_bool = np.isin(array_of_pawns_adress, emplacement)
+        if np.any(arry_of_bool) :   
+            array_of_5 = gameboard.get_a_column_from_gameboard(3)
+            player_value += self.take_array_of_5_return_points(array_of_5)
+
+
+        emplacement = [5, 10, 15, 20, 25]
+        arry_of_bool = np.isin(array_of_pawns_adress, emplacement)
+        if np.any(arry_of_bool) :   
+            array_of_5 = gameboard.get_a_column_from_gameboard(4)
+            player_value += self.take_array_of_5_return_points(array_of_5)
+
+        return player_value
+
+
+
+
+    def check_diagonals_for_points(self, gameboard: GameBoard, array_of_pawns_adress) :
+
+        player_value = 0
+
+        # top left diagonals 
+
+        emplacement1 = [2, 8, 14, 20]
+        arry_of_bool = np.isin(array_of_pawns_adress, emplacement1)
+        if np.any(arry_of_bool) :
+            x, y = gameboard.element_to_coordinates(2)
+            array_of_4 = gameboard.get_top_left_diagonal_from_gameboard(x, y)
+            player_value += self.return_points_in_a_array(array_of_4)
+
+
+        emplacement2 = [1, 7, 13, 19, 25]
+        arry_of_bool = np.isin(array_of_pawns_adress, emplacement2)
+        if np.any(arry_of_bool) :
+            x, y = gameboard.element_to_coordinates(1)
+            array_of_5 = gameboard.get_top_left_diagonal_from_gameboard(x, y)
+            player_value += self.take_array_of_5_return_points(array_of_5)
+
+
+        emplacement3 = [6, 12, 18, 24]
+        arry_of_bool = np.isin(array_of_pawns_adress, emplacement3)
+        if np.any(arry_of_bool) :
+            x, y = gameboard.element_to_coordinates(6)
+            array_of_4 = gameboard.get_top_left_diagonal_from_gameboard(x, y)
+            player_value += self.return_points_in_a_array(array_of_4)
+
+
+        # top right diagonals 
+        emplacement4 = [4, 8, 12, 16]
+        arry_of_bool = np.isin(array_of_pawns_adress, emplacement4)
+        if np.any(arry_of_bool) :
+            x, y = gameboard.element_to_coordinates(4)
+            array_of_4 = gameboard.get_top_right_diagonal_from_gameboard(x, y)
+            player_value += self.return_points_in_a_array(array_of_4)
+            
+        emplacement5 = [5, 9, 13, 17, 21]
+        arry_of_bool = np.isin(array_of_pawns_adress, emplacement5)
+        if np.any(arry_of_bool) :
+            x, y = gameboard.element_to_coordinates(5)
+            array_of_5 = gameboard.get_top_right_diagonal_from_gameboard(x, y)
+            player_value += self.take_array_of_5_return_points(array_of_5)
+
+
+        emplacement6 = [10, 14, 18, 22]
+        arry_of_bool = np.isin(array_of_pawns_adress, emplacement6)
+        if np.any(arry_of_bool) :
+            x, y = gameboard.element_to_coordinates(10)
+            array_of_4 = gameboard.get_top_right_diagonal_from_gameboard(x, y)
+            player_value += self.return_points_in_a_array(array_of_4)
+
+        return player_value
+
+    
+
+
+    def take_array_of_5_return_points(self, array_of_5):
+        player_value = 0
+
+        new_array1, new_array2 = self.split_array_of_5_into_2_array_of_4(array_of_5)
+        player_value += self.return_points_in_a_array(new_array1)
+        player_value += self.return_points_in_a_array(new_array2)
+
+        return player_value
+
+
+    def split_array_of_5_into_2_array_of_4(self, array_of_5) :
+        indices1 = [0, 1, 2, 3]
+        indices2 = [1, 2, 3, 4]
+        new_array1 = np.take(array_of_5, indices1)
+        new_array2 = np.take(array_of_5, indices2)
+
+        return new_array1, new_array2
+
+    #Vérifier si elle contient au moins un pion adverse. Si oui, elle ne peut plus être complétée par ton joueur.
+    # Ne prend que des tableaux de 4 valeurs
     def return_points_in_a_array(self, array_of_paws) :
+
+        # Configuration	Score
+        # 1 pion IA, 0 adversaire	+1
+        # 2 pions IA, 0 adversaire	+10
+        # 3 pions IA, 0 adversaire	+100
+        # 4 pions IA	+100 000
+        # 1 pion adversaire, 0 IA	-1
+        # 2 pions adversaire, 0 IA	-10
+        # 3 pions adversaire, 0 IA	-100
+        # 4 pions adversaire	-100 000
+        # Mobilité supplémentaire de l'IA	+1 par déplacement
+        # Mobilité supplémentaire de l'adversaire	-1 par déplacement
+
+        # Pour chaque formation :
+        # 1. Vérifier si elle contient au moins un pion adverse. Si oui, elle ne peut plus être complétée par ton joueur.
+
+        # if array_of_paws != self.get_id()
 
         player_value = 0
         count = 0
         number = 0
+        print(array_of_paws)
         
-        for x in array_of_paws:
-            if x == self.get_id() :
-                number +=1
-                print(x)
+        # for x in array_of_paws:
+            # print(x)
 
-        return 1
+            # if x == self.get_id() :
+                # number +=1
+                # print(x)
+
+        return 0
 
 
-# ai = Ai()
+
+
+
+
+
+ai = Ai()
+
+# print(ai.split_array_of_5_into_2_array_of_4([1, 10, 15, 20, 25]))
+# ai.check_columns_for_points([1, 2, 4, 5])
 
 # a = np.array([1, 2,10])
 
 # ai.check_rows_for_points("", a)
-
-
-
 
 
 # index = [np.where(a == 9)]
@@ -213,3 +390,7 @@ class Ai:
 
 # print(new_a)
 # # Output: [1, 2, 5, 6, 8, 9]
+
+
+
+

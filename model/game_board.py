@@ -6,10 +6,10 @@ class GameBoard:
 	
     def __init__(self):
         self.__gameBoard = np.array(
-            [[0, 1, 6, 0, 0], 
-            [0, 0, 0, 0, 0], 
+            [[6, 6, 0, 6, 6], 
+            [6, 0, 0, 0, 6], 
             [0, 0, 1, 0, 0], 
-            [0, 6, 2, 1, 0], 
+            [0, 0, 2, 1, 0], 
             [5, 0, 0, 3, 0]])
 
 
@@ -140,9 +140,67 @@ class GameBoard:
     def get_element_from_coordinates(self, x, y) :
         return self.__gameBoard[x][y]
 
+
     def get_a_row_from_gameboard(self, x) :
         return self.__gameBoard[x]
 
+
+    def get_a_column_from_gameboard(self, y) :
+        column =  np.array([0, 0, 0, 0, 0])
+        for i in range(5):
+            column[i] = self.get_element_from_coordinates(i, y)
+
+        return column
+
+
+    def get_top_left_diagonal_from_gameboard(self, x, y) :
+
+        diagonal1 =  np.array([], dtype='int16')
+        xDiag1 = x
+        yDiag1 = y
+        while True:
+            if xDiag1 == 0 or yDiag1 == 0 :
+                break
+            xDiag1-=1
+            yDiag1-=1
+        for _ in range(5):
+            diagonal1 = np.append(diagonal1, gameboard.get_element_from_coordinates(xDiag1, yDiag1))
+            xDiag1+=1
+            yDiag1+=1
+            if xDiag1 == 5 or yDiag1 == 5 :
+                break
+
+        return diagonal1
+
+
+    def get_top_right_diagonal_from_gameboard(self, x, y) :
+        diagonal2 =  np.array([], dtype='int16')
+        
+        xDiag2 = x
+        yDiag2 = y
+        while True:
+            if xDiag2 == 4 or yDiag2 == 0 :
+                break
+            xDiag2+=1
+            yDiag2-=1
+        for _ in range(5):
+            diagonal2 = np.append(diagonal2, gameboard.get_element_from_coordinates(xDiag2, yDiag2))
+            xDiag2-=1
+            yDiag2+=1
+            if xDiag2 == -1 or yDiag2 == 5 :
+                break
+
+
+        return diagonal2
+    
+    def get_diagonals_from_gameboard(self, x, y) :
+
+        diagonal1 = self.get_top_left_diagonal_from_gameboard(x, y)
+        diagonal2 = self.get_top_right_diagonal_from_gameboard(x, y)
+
+        return diagonal1, diagonal2
+    
+        
 
     def get_element_from_element(self, element) :
         x,y = self.element_to_coordinates(element)
@@ -185,8 +243,10 @@ class GameBoard:
 
 
 
-# gameboard = GameBoard()
+gameboard = GameBoard()
 # print(gameboard.get_all_id_in_gameboard())
+# print(gameboard.get_a_column_from_gameboard(0))
+# print(gameboard.get_a_column_from_gameboard(1))
 
 # print(gameboard.get_gameBoard())
 # print(gameboard.get_element_from_element(1))
