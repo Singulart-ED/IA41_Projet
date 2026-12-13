@@ -105,19 +105,26 @@ class Ai:
     # Si 2 id, faire Self=player1 - player2
 
         
-        player1_value = self.pawns_evaluation_for_a_player(self.get_id())
+        player1_value = self.pawns_evaluation_for_a_player(gameboard, self.get_id())
         
         player2_value = 0
 
 
         all_id_in_gameboard = gameboard.get_all_id_in_gameboard()
+        print(all_id_in_gameboard)
 
-        if np.size(all_id_in_gameboard) > 0 :
+        if np.size(all_id_in_gameboard) > 1 :
             player2_id = 0
+            print()
             player2_id = [np.where(all_id_in_gameboard != self.get_id())]
+            print(player2_id)
 
             if player2_id != 0 :
-                player2_value = self.pawns_evaluation_for_a_player(player2_id)
+                player2_value = self.pawns_evaluation_for_a_player(gameboard, player2_id)
+
+        print(f"Player 1 : {player1_value}")
+        print(f"Player 2 : {player2_value}")
+        print(f"Résulat : {player1_value - player2_value}")
 
         return player1_value - player2_value
 
@@ -128,55 +135,55 @@ class Ai:
     # La fonction prend en paramètre l'id du joueur qui se fait calculer
     def pawns_evaluation_for_a_player(self, gameboard : GameBoard, player_id) :
 
-    # +100_000 points for a move that won the game 
-
-    
-    # +5 points * number of empty deplacement around a pawn 
-
-
-    # +100 points for a move creating three in a row, column, square, or diagonal 
-    # +10 points for a move creating two in a row, column, square, or diagonal 
-    # +1 point for a move creating one in a row, column, square, or diagonal 
-    # +50 si pour chaque pion qui se suivent
+        # Prend un gameboard et me renvoie la valeur de l'évaluation pour un joueur
+        # Il faut un minimum un pion 
+        # Regarder le nombre d'id dans le gameboard
 
 
+        # Configuration	Score
+        # 1 pion IA, 0 adversaire	+1
+        # 2 pions IA, 0 adversaire	+10
+        # 3 pions IA, 0 adversaire	+100
+        # 4 pions IA	+100 000
+        # 1 pion adversaire, 0 IA	-1
+        # 2 pions adversaire, 0 IA	-10
+        # 3 pions adversaire, 0 IA	-100
+        # 4 pions adversaire	-100 000
 
+        # Mobilité supplémentaire de l'IA	+1 par déplacement
+        # Mobilité supplémentaire de l'adversaire	-1 par déplacement
 
+        # Pour chaque formation :
+        # 1. Vérifier si elle contient au moins un pion adverse. Si oui, elle ne peut plus être complétée par ton joueur.
+        # 2. Compter le nombre de pions de ton joueur présents dans cette formation.
+        # 3. Attribuer un score selon ce nombre.
 
-
-
-# Configuration	Score
-# 1 pion IA, 0 adversaire	+1
-# 2 pions IA, 0 adversaire	+10
-# 3 pions IA, 0 adversaire	+100
-# 4 pions IA	+100 000
-# 1 pion adversaire, 0 IA	-1
-# 2 pions adversaire, 0 IA	-10
-# 3 pions adversaire, 0 IA	-100
-# 4 pions adversaire	-100 000
-# Mobilité supplémentaire de l'IA	+1 par déplacement
-# Mobilité supplémentaire de l'adversaire	-1 par déplacement
-
-# Pour chaque formation :
-# 1. Vérifier si elle contient au moins un pion adverse. Si oui, elle ne peut plus être complétée par ton joueur.
-# 2. Compter le nombre de pions de ton joueur présents dans cette formation.
-# 3. Attribuer un score selon ce nombre.
-
-
-    #  Pour la diagonale seulement dans les diagonales de minimum 4 emplacement !!!!!!!!!!!!
-
-    # Prend un gameboard et me renvoie la valeur de l'évaluation pour un joueur
-    # Il faut un minimum un pion 
-    # Regarder le nombre d'id dans le gameboard
-    # faire attention au carré pour ne pas le compter 2 fois
+        player_value = 0
 
         number_of_pawns = gameboard.get_number_of_pawns_of_a_player(player_id)
 
         if number_of_pawns > 0 :
             location_of_all_pawns = gameboard.get_location_of_all_pawns_of_a_player(player_id)
 
-        else :
-            return 0
+            player_value += self.check_rows_for_points(gameboard, location_of_all_pawns)
+            player_value += self.check_columns_for_points(gameboard, location_of_all_pawns)
+            player_value += self.check_diagonals_for_points(gameboard, location_of_all_pawns)
+            player_value += self.check_squares_for_points(gameboard, location_of_all_pawns)
+            player_value += self.calculs_point_for_mobility(gameboard, location_of_all_pawns)
+
+        return player_value
+
+    
+    def calculs_point_for_mobility(self, gameboard : GameBoard, location_of_all_pawns) :
+        player_value = 0
+
+        for i in range(np.size(location_of_all_pawns)) :
+
+            array_of_mobility = self.next_state_for_a_pawn(gameboard, location_of_all_pawns[i])
+
+            player_value += int(np.size(array_of_mobility) / 2) # divise par 2 car il me compte les valeurs dans les sous tableaux
+
+        return player_value
 
 
 # Formation	Nombre de possibilités
@@ -413,32 +420,32 @@ class Ai:
         # 2 pions IA, 0 adversaire	+10
         # 3 pions IA, 0 adversaire	+100
         # 4 pions IA	+100 000
-        # 1 pion adversaire, 0 IA	-1
-        # 2 pions adversaire, 0 IA	-10
-        # 3 pions adversaire, 0 IA	-100
-        # 4 pions adversaire	-100 000
-        # Mobilité supplémentaire de l'IA	+1 par déplacement
-        # Mobilité supplémentaire de l'adversaire	-1 par déplacement
 
-        # Pour chaque formation :
-        # 1. Vérifier si elle contient au moins un pion adverse. Si oui, elle ne peut plus être complétée par ton joueur.
+        # Vérifier si elle contient au moins un pion adverse. Si oui, elle ne peut plus être complétée par ton joueur.
 
         player_value = 0
-
+        count = 0
 
         array_of_bool = np.isin(array_of_paws, self.get_id())
         if np.any(array_of_bool) :
 
-            count = 0
-            number = 0
-            print(array_of_paws)
-        
-            for x in array_of_paws:
-                print(x)
+            unique_elements, counts = np.unique(array_of_paws, return_counts=True)
 
-                # if x == self.get_id() :
-                    # number +=1
-                    # print(x)
+            if not (np.any(~np.isin(unique_elements, [0, self.get_id()])))  :
+
+                for i in range(np.size(unique_elements)) :
+
+                    if unique_elements[i] == self.get_id() :
+                        count = counts[i]
+
+            if count == 1 :
+                player_value = 1
+            elif count == 2 :
+                player_value = 10
+            elif count == 3 :
+                player_value = 100
+            elif count == 4 :
+                player_value = 100_000
 
         return player_value
 

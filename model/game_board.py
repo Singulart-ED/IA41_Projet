@@ -6,11 +6,11 @@ class GameBoard:
 	
     def __init__(self):
         self.__gameBoard = np.array(
-            [[6, 1, 0, 0, 0], 
-            [0, 0, 0, 0, 0], 
-            [0, 5, 6, 0, 0], 
-            [0, 0, 2, 1, 0], 
-            [5, 0, 0, 6, 0]])
+            [[0, 1, 0, 0, 6], 
+            [0, 0, 0, 0, 6], 
+            [0, 1, 6, 0, 0], 
+            [0, 0, 0, 1, 6], 
+            [1, 0, 0, 0, 0]])
 
 
     def element_to_coordinates(self, element) :
