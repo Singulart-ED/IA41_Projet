@@ -344,7 +344,7 @@ print("Original !!!!!!!!")
 alpha = -math.inf
 beta = math.inf
 
-print(ai4.min_max_with_alpha_beta(game._gameboard, 1, alpha, beta, True))
+print(ai4.min_max_with_alpha_beta(game._gameboard, 3, alpha, beta, True))
 
 
 # array_of_pawn = game._gameboard.get_location_of_all_pawns_of_a_player(ai4.get_id())

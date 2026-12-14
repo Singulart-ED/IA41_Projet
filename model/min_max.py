@@ -53,17 +53,24 @@ class Min_max(Ai):
 
     def min_max_with_alpha_beta(self, position, depth, alpha, beta, maximizingPlayer) :
 
+
+        # POINT D'AMELIORATION !!!!!!!! :
         # Faire en sorte de trouver un autre moyen de vérifier si une partie est finie pour éviter de passer par cette fonction à chaque fois
+        print(position.get_copy_of_gameBoard())
         eval_position = self.pawns_evaluation(position) 
 
-        if depth == 0 or eval_position <= -100_000 or eval_position >= 100_000 :
+
+        # POINT D'AMELIORATION !!!!!!!! :
+        # Refaire ma fonction eval en mieux qui prendra 2 fois moins de temps
+
+        if depth == 0 or eval_position <= -95_000 or eval_position >= 95_000 :
             return eval_position # retourne l'évaluation de la position
     
     
         if maximizingPlayer : # Max Evaluation
             maxEval = -math.inf
 
-            arrayOfNextStates = self.return_all_possible_move_for_a_player(self.get_id())
+            arrayOfNextStates = self.return_all_possible_move_for_a_player(position, self.get_id())
 
             array_of_child = self.create_child(position, self.get_id(), arrayOfNextStates)
 
@@ -91,7 +98,7 @@ class Min_max(Ai):
                 index = np.where(all_id_in_gameboard != self.get_id())
                 player2_id = all_id_in_gameboard[index][0]
     
-            arrayOfNextStates = self.return_all_possible_move_for_a_player(player2_id)
+            arrayOfNextStates = self.return_all_possible_move_for_a_player(position, player2_id)
 
             array_of_child = self.create_child(position, player2_id, arrayOfNextStates)
 
@@ -101,7 +108,7 @@ class Min_max(Ai):
                 beta = min(beta, eval)
                 if beta <= alpha :
                     break
-                
+
             return minEval
 
 
