@@ -25,9 +25,6 @@ class British_museum(Ai):
 
 
     def _next_state_move_pawn(self, gameboard : GameBoard) : 
-
-        print(gameboard.get_copy_of_gameBoard())
-        self.pawns_evaluation(gameboard)
         # Renvoie une valeur choisie au hasard parmi tous les déplacement possibles
         # prendre l'emplacement de tous les pions d'un joueur en fonction de l'id
         # Pour chaque emplacement ajouter au tableau des nextState

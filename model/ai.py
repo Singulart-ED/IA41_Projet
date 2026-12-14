@@ -105,14 +105,11 @@ class Ai:
     # Si 2 id, faire Self=player1 - player2
 
         player1_value = 0
+        player2_value = 0
         
         player1_value = self.pawns_evaluation_for_a_player(gameboard, self.get_id())
-        print(f"Player 1 id : {self.get_id()}")
-
-        player2_value = 0
 
         all_id_in_gameboard = gameboard.get_all_id_in_gameboard()
-        print(all_id_in_gameboard)
 
         if np.size(all_id_in_gameboard) > 1 :
             
@@ -120,14 +117,14 @@ class Ai:
             index = np.where(all_id_in_gameboard != self.get_id())
             player2_id = all_id_in_gameboard[index][0]
 
-            print(f"Player 2 id : {player2_id}")
-
             if player2_id != 0 :
                 player2_value = self.pawns_evaluation_for_a_player(gameboard, player2_id)
 
+        print("")
         print(f"Player 1 : {player1_value}")
         print(f"Player 2 : {player2_value}")
         print(f"Résulat : {player1_value - player2_value}")
+        print("")
 
         return player1_value - player2_value
 
@@ -167,7 +164,6 @@ class Ai:
 
         if number_of_pawns > 0 :
             location_of_all_pawns = gameboard.get_location_of_all_pawns_of_a_player(player_id)
-            print(location_of_all_pawns)
 
             player_value += self.check_rows_for_points(gameboard, location_of_all_pawns, player_id)
             player_value += self.check_columns_for_points(gameboard, location_of_all_pawns, player_id)

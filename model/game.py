@@ -1,4 +1,6 @@
 import numpy as np
+import math
+
 from game_board import GameBoard
 from rules import Rules
 from player import Player
@@ -313,14 +315,38 @@ player1 = Player()
 # player2 = Player()
 # ai1 = Ai()
 # ai2 = British_museum()
-ai3 = British_museum()
+# ai3 = British_museum()
+# game.start_game(ai2, ai3)
 
-game.start_game(player1, ai3)
+# game.start_game(player1, ai3)
 
-# ai4= Min_max()
+ai4= Min_max()
 
-# print(ai4.get_id())
-# print(game._gameboard.get_copy_of_gameBoard())
+# ai4.
+
+print(ai4.get_id())
+print(player1.get_id())
+print("Original !!!!!!!!")
+print(game._gameboard.get_copy_of_gameBoard())
+print("Original !!!!!!!!")
+
+# arrayOfNextStates = ai4.return_all_possible_move_for_a_player(game._gameboard, ai4.get_id())
+# print(arrayOfNextStates)
+
+# array = ai4.create_child(game._gameboard, ai4.get_id(), arrayOfNextStates)
+
+# for gameboard in array :
+#     print("")
+#     print(gameboard.get_copy_of_gameBoard())
+#     ai4.pawns_evaluation(gameboard)
+#     print("")
+
+alpha = -math.inf
+beta = math.inf
+
+print(ai4.min_max_with_alpha_beta(game._gameboard, 1, alpha, beta, True))
+
+
 # array_of_pawn = game._gameboard.get_location_of_all_pawns_of_a_player(ai4.get_id())
 # # ai4.check_diagonals_for_points(game._gameboard, array_of_pawn)
 # # ai4.check_squares_for_points(game._gameboard, array_of_pawn)
