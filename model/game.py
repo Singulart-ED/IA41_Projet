@@ -345,20 +345,26 @@ print("Original !!!!!!!!")
 alpha = -math.inf
 beta = math.inf
 
-rows = ai1.get_win_condition_rows(game._gameboard)
+# rows = ai1.get_win_condition_rows(game._gameboard)
 
-# print(rows)
-# print(rows[0])
+# # print(rows)
+# # print(rows[0])
 
-columns = ai1.get_win_condition_columns(game._gameboard)
+# columns = ai1.get_win_condition_columns(game._gameboard)
 
-# print(columns)
-# print(columns[0])
+# # print(columns)
+# # print(columns[0])
 
-diagonals = ai1.get_win_condition_diagonals(game._gameboard)
+# diagonals = ai1.get_win_condition_diagonals(game._gameboard)
 
 # print(diagonals)
 # print(diagonals[0])
+
+# squares = ai1.get_win_condition_squares(game._gameboard)
+# print(squares)
+# print(np.size(squares)/4)
+
+print(ai1.pawns_evaluationV2(game._gameboard))
 
 
 # # Pour Calculer le temps d'itération

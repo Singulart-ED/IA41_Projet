@@ -486,10 +486,26 @@ class Ai:
             index = np.where(all_id_in_gameboard != player1_id)
             player2_id = all_id_in_gameboard[index][0]
 
-            if player2_id != 0 :
-                player2_value = self.pawns_evaluation_for_a_player(gameboard, player2_id)
 
-        
+        all_win_condition_array = self.get_all_wins_condition_array(gameboard)
+        # print(all_win_condition_array)
+        # print(np.size(all_win_condition_array)/4)
+
+        aa = 0
+        for array in all_win_condition_array :
+            print("")
+
+            aa+=1
+            print(aa)
+            print(array)
+            print("")
+
+            player1, player2 = self.return_points_in_a_arrayV2(array, player1_id, player2_id)
+            print(f"Player 1 : {player1}")
+            print(f"Player 2 : {player2}")
+
+            player1_value += player1
+            player2_value += player2
 
         print("")
         print(f"Player 1 : {player1_value}")
@@ -498,27 +514,58 @@ class Ai:
         print("")
 
         return player1_value - player2_value
+        return gameboard_value
 
 
 
-# Pour fusioner les tableaux de tableaux
-# np.concatenate((a, b))
 
-  
+    def get_all_wins_condition_array(self, gameboard: GameBoard) :
+
+        all_rows = self.get_win_condition_rows(gameboard)
+        all_columns = self.get_win_condition_columns(gameboard)
+        all_diagonals = self.get_win_condition_diagonals(gameboard)
+        all_squares = self.get_win_condition_squares(gameboard)
+
+        # # print(all_rows)
+        # print(np.size(all_rows)/4)
+        # # print(all_columns)
+        # print(np.size(all_columns)/4)
+        # # print(all_diagonals)
+        # print(np.size(all_diagonals)/4)
+        # # print(all_squares)
+        # print(np.size(all_squares)/4)
+        
+        array_1 = np.concatenate((all_rows, all_columns), axis=0)
+        array_2 = np.concatenate((all_diagonals, all_squares), axis=0)
+        all_wins_condition_array = np.concatenate((array_1, array_2), axis=0)
+
+        # print(all_wins_condition_array)
+        # print(np.size(all_wins_condition_array)/4)
+
+
+        return all_wins_condition_array
+
+
     def get_win_condition_rows(self, gameboard: GameBoard):
+        array_of_rows = []
 
-        return np.array(
-            [gameboard.get_a_row_from_gameboard(i) for i in range(5)],
-            dtype="int16",
-        )
+        for i in range(5) :
+            two_array_of_4 = self.split_array_of_5_into_2_array_of_4(gameboard.get_a_row_from_gameboard(i))
+            array_of_rows.append(two_array_of_4[0])
+            array_of_rows.append(two_array_of_4[1])
+
+        return np.array(array_of_rows, dtype="int16")
 
 
     def get_win_condition_columns(self, gameboard: GameBoard) :
+        array_of_columns = []
 
-        return np.array(
-            [gameboard.get_a_column_from_gameboard(i) for i in range(5)],
-            dtype="int16",
-        )
+        for i in range(5) :
+            two_array_of_4 = self.split_array_of_5_into_2_array_of_4(gameboard.get_a_column_from_gameboard(i))
+            array_of_columns.append(two_array_of_4[0])
+            array_of_columns.append(two_array_of_4[1])
+
+        return np.array(array_of_columns, dtype="int16")
 
 
 
@@ -561,79 +608,27 @@ class Ai:
 
 
 
-    def check_squares_for_points(self, gameboard: GameBoard, array_of_pawns_adress, player_id) :
-        player_value = 0
-        
-        # Première rangée (lignes 1 et 2)
-        emplacement1 = [1, 2, 6, 7]
-        player_value += self.take_emplacement_return_value_if_contain_adress_of_pawn(gameboard, array_of_pawns_adress, emplacement1, player_id)
+    def get_win_condition_squares(self, gameboard: GameBoard) :
+        array_of_squares = []
 
-        emplacement2 = [2, 3, 7, 8]
-        player_value += self.take_emplacement_return_value_if_contain_adress_of_pawn(gameboard, array_of_pawns_adress, emplacement2, player_id)
+        for i in range(19) :
 
-        emplacement3 = [3, 4, 8, 9]
-        player_value += self.take_emplacement_return_value_if_contain_adress_of_pawn(gameboard, array_of_pawns_adress, emplacement3, player_id)
+            if i == 4 or i == 9 or i == 14 :
+                continue
 
-        emplacement4 = [4, 5, 9, 10]
-        player_value += self.take_emplacement_return_value_if_contain_adress_of_pawn(gameboard, array_of_pawns_adress, emplacement4, player_id)
+            array_of_4 = np.empty((4), dtype='int16')
 
-        # Deuxième rangée (lignes 2 et 3)
-        emplacement5 = [6, 7, 11, 12]
-        player_value += self.take_emplacement_return_value_if_contain_adress_of_pawn(gameboard, array_of_pawns_adress, emplacement5, player_id)
+            array_of_4[0] = gameboard.get_element_from_element(i+1)
+            array_of_4[1] = gameboard.get_element_from_element(i+2)
+            array_of_4[2] = gameboard.get_element_from_element(i+6)
+            array_of_4[3] = gameboard.get_element_from_element(i+7)
+            array_of_squares.append(array_of_4)
 
-        emplacement6 = [7, 8, 12, 13]
-        player_value += self.take_emplacement_return_value_if_contain_adress_of_pawn(gameboard, array_of_pawns_adress, emplacement6, player_id)
-
-        emplacement7 = [8, 9, 13, 14]
-        player_value += self.take_emplacement_return_value_if_contain_adress_of_pawn(gameboard, array_of_pawns_adress, emplacement7, player_id)
-
-        emplacement8 = [9, 10, 14, 15]
-        player_value += self.take_emplacement_return_value_if_contain_adress_of_pawn(gameboard, array_of_pawns_adress, emplacement8, player_id)
-
-        # Troisième rangée (lignes 3 et 4)
-        emplacement9 = [11, 12, 16, 17]
-        player_value += self.take_emplacement_return_value_if_contain_adress_of_pawn(gameboard, array_of_pawns_adress, emplacement9, player_id)
-
-        emplacement10 = [12, 13, 17, 18]
-        player_value += self.take_emplacement_return_value_if_contain_adress_of_pawn(gameboard, array_of_pawns_adress, emplacement10, player_id)
-
-        emplacement11 = [13, 14, 18, 19]
-        player_value += self.take_emplacement_return_value_if_contain_adress_of_pawn(gameboard, array_of_pawns_adress, emplacement11, player_id)
-
-        emplacement12 = [14, 15, 19, 20]
-        player_value += self.take_emplacement_return_value_if_contain_adress_of_pawn(gameboard, array_of_pawns_adress, emplacement12, player_id)
-
-        # Quatrième rangée (lignes 4 et 5)
-        emplacement13 = [16, 17, 21, 22]
-        player_value += self.take_emplacement_return_value_if_contain_adress_of_pawn(gameboard, array_of_pawns_adress, emplacement13, player_id)
-
-        emplacement14 = [17, 18, 22, 23]
-        player_value += self.take_emplacement_return_value_if_contain_adress_of_pawn(gameboard, array_of_pawns_adress, emplacement14, player_id)
-
-        emplacement15 = [18, 19, 23, 24]
-        player_value += self.take_emplacement_return_value_if_contain_adress_of_pawn(gameboard, array_of_pawns_adress, emplacement15, player_id)
-
-        emplacement16 = [19, 20, 24, 25]
-        player_value += self.take_emplacement_return_value_if_contain_adress_of_pawn(gameboard, array_of_pawns_adress, emplacement16, player_id)
-
-        return player_value
-
-
-
-
-
-
+        return np.array(array_of_squares, dtype="int16")
+    
 
 
     def return_points_in_a_arrayV2(self, array_of_paws, player1_id, player2_id) :
-
-            # Configuration	Score
-            # 1 pion IA, 0 adversaire	+1
-            # 2 pions IA, 0 adversaire	+10
-            # 3 pions IA, 0 adversaire	+100
-            # 4 pions IA	+100 000
-
-            # Vérifier si elle contient au moins un pion adverse. Si oui, elle ne peut plus être complétée par ton joueur.
 
             player1_value = 0
             player2_value = 0
@@ -672,10 +667,10 @@ class Ai:
             return player1_value, player2_value
 
 
-ai = Ai()
+# ai = Ai()
 
 
-print(ai.return_points_in_a_arrayV2([0,0,0,0], 1, 2))
+# print(ai.return_points_in_a_arrayV2([0,0,0,0], 1, 2))
 
 # bool_player1 = False
 # bool_player2 = True
