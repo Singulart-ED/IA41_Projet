@@ -307,9 +307,6 @@ class Game:
 
 
 
-
-
-
 game = Game()
 
 player1 = Player()
@@ -364,16 +361,21 @@ beta = math.inf
 # print(squares)
 # print(np.size(squares)/4)
 
-print(ai1.pawns_evaluationV2(game._gameboard))
+
+ai4.pawns_evaluationV3(game._gameboard)
+
+# print(ai1.pawns_evaluationV2(game._gameboard))
+# print(ai1.get_id())
 
 
-# # Pour Calculer le temps d'itération
+# Pour Calculer le temps d'itération
 # repeats = 5
 # average_time = 0
 # for _ in range(repeats):
 #     start_time = time.perf_counter() #Timer Debut
 #     # print(ai4.min_max_with_alpha_beta(game._gameboard, 3, alpha, beta, True))
-#     print(ai4.min_max_with_alpha_betaV2(game._gameboard, 3, alpha, beta, True))
+#     # print(ai4.min_max_with_alpha_betaV2(game._gameboard, 3, alpha, beta, True))
+#     print(ai4.min_max_with_alpha_betaV3(game._gameboard, 3, alpha, beta, True))
 #     end_time = time.perf_counter() ##Timer Fin    
 #     average_time += end_time - start_time
 
@@ -382,12 +384,18 @@ print(ai1.pawns_evaluationV2(game._gameboard))
 
 # Sans rien modifier
 # 100079
-# Méthode 1 : Temps total : 36.523963 secondes
+# Méthode 1 : Temps total : 36.523963 secondes / 36.033650 secondes
 
 
 # En changeant ma façon de vérifier si l'état est final
 # 100079
-# Méthode 2 : Temps total : 34.410510 secondes
+# Méthode 2 : Temps total : 34.410510 secondes / 33.941626 secondes
+
+
+# En améliorant pawns_evaluationV2 
+# 100079
+# Méthode 3 : Temps total : 37.235150 secondes / 36.729130 secondes
+
 
 
 # array_of_pawn = game._gameboard.get_location_of_all_pawns_of_a_player(ai4.get_id())

@@ -234,12 +234,12 @@ class GameBoard:
 
 
     def get_all_id_in_gameboard (self):
-        arrayOfLocation = np.empty((0), dtype='int16')
+        array_of_id = np.empty((0), dtype='int16')
         for x in range(self.__gameBoard.shape[0]):
             for y in range(self.__gameBoard.shape[1]):
-                if self.__gameBoard[x, y] != 0 and self.__gameBoard[x, y] not in arrayOfLocation:
-                    arrayOfLocation = np.append(arrayOfLocation, self.__gameBoard[x, y])
-        return arrayOfLocation
+                if self.__gameBoard[x, y] != 0 and self.__gameBoard[x, y] not in array_of_id:
+                    array_of_id = np.append(array_of_id, self.__gameBoard[x, y])
+        return array_of_id
 
 
 
