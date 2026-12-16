@@ -362,24 +362,26 @@ beta = math.inf
 # print(np.size(squares)/4)
 
 
-ai4.pawns_evaluationV3(game._gameboard)
+# ai4.pawns_evaluationV3(game._gameboard)
 
 # print(ai1.pawns_evaluationV2(game._gameboard))
 # print(ai1.get_id())
 
 
 # Pour Calculer le temps d'itération
-# repeats = 5
-# average_time = 0
-# for _ in range(repeats):
-#     start_time = time.perf_counter() #Timer Debut
-#     # print(ai4.min_max_with_alpha_beta(game._gameboard, 3, alpha, beta, True))
-#     # print(ai4.min_max_with_alpha_betaV2(game._gameboard, 3, alpha, beta, True))
-#     print(ai4.min_max_with_alpha_betaV3(game._gameboard, 3, alpha, beta, True))
-#     end_time = time.perf_counter() ##Timer Fin    
-#     average_time += end_time - start_time
+repeats = 1
+average_time = 0
+for _ in range(repeats):
+    start_time = time.perf_counter() #Timer Debut
+    print(ai4.min_max_with_alpha_beta(game._gameboard, 3, alpha, beta, True)) #20s
+    # print(ai4.min_max_with_alpha_betaV2(game._gameboard, 5, alpha, beta, True))# 13,7s
+    # print(ai4.min_max_with_alpha_betaV5(game._gameboard, 3, alpha, beta, True))# 13,7s
+    # print(ai4.min_max_with_alpha_betaV3(game._gameboard, 4, alpha, beta, True)) #20,1s
+    # print(ai4.min_max_with_alpha_betaV4(game._gameboard, 4, alpha, beta, True)) #19,54s
+    end_time = time.perf_counter() ##Timer Fin    
+    average_time += end_time - start_time
 
-# print(f"Temps total : {average_time:.6f} secondes")
+print(f"Temps total : {average_time:.6f} secondes")
 
 
 # Sans rien modifier
@@ -394,7 +396,15 @@ ai4.pawns_evaluationV3(game._gameboard)
 
 # En améliorant pawns_evaluationV2 
 # 100079
-# Méthode 3 : Temps total : 37.235150 secondes / 36.729130 secondes
+# Méthode 3 : Temps total : 37.235150 secondes / 36.729130 secondes / 35.987122 secondes
+
+
+# En améliorant pawns_evaluationV3
+# 100079
+# Méthode 3 : Temps total : 36.572062 secondes / 36.547701 secondes
+
+
+
 
 
 
