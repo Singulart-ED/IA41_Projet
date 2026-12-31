@@ -90,7 +90,7 @@ class Ai:
         return arrayOfNextState
 
 
-    def pawns_evaluation(self, gameboard : GameBoard) :
+    def pawns_evaluation(self, gameboard : GameBoard, player2_id) :
 
 
     # Regarder le nombre d'id dans la partie et de pion
@@ -109,16 +109,18 @@ class Ai:
         
         player1_value = self.pawns_evaluation_for_a_player(gameboard, self.get_id())
 
-        all_id_in_gameboard = gameboard.get_all_id_in_gameboard()
+        player2_value = self.pawns_evaluation_for_a_player(gameboard, player2_id)
 
-        if np.size(all_id_in_gameboard) > 1 :
+        # all_id_in_gameboard = gameboard.get_all_id_in_gameboard()
+
+        # if np.size(all_id_in_gameboard) > 1 :
             
-            player2_id = 0
-            index = np.where(all_id_in_gameboard != self.get_id())
-            player2_id = all_id_in_gameboard[index][0]
+        #     player2_id = 0
+        #     index = np.where(all_id_in_gameboard != self.get_id())
+        #     player2_id = all_id_in_gameboard[index][0]
 
-            if player2_id != 0 :
-                player2_value = self.pawns_evaluation_for_a_player(gameboard, player2_id)
+        #     if player2_id != 0 :
+        #         player2_value = self.pawns_evaluation_for_a_player(gameboard, player2_id)
 
         # print("")
         # print(f"Player 1 : {player1_value}")

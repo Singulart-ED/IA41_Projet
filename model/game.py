@@ -313,21 +313,26 @@ player1 = Player()
 # player2 = Player()
 ai1 = Ai()
 # ai2 = British_museum()
-# ai3 = British_museum()
+ai3 = British_museum()
 # game.start_game(ai2, ai3)
 
 # game.start_game(player1, ai3)
 
 ai4= Min_max()
+ai5= Min_max()
+# game.start_game(ai5, ai4)
+game.start_game(player1, ai4)
 
 # ai4.
 
-print(ai4.get_id())
-print(player1.get_id())
+# print(ai4.get_id())
+# print(player1.get_id())
 print("Original !!!!!!!!")
 print(game._gameboard.get_copy_of_gameBoard())
 print("Original !!!!!!!!")
 
+# action = ai4.min_max_with_alpha_beta(game._gameboard, game._rules, 1, depth=3)
+# print(action)
 # arrayOfNextStates = ai4.return_all_possible_move_for_a_player(game._gameboard, ai4.get_id())
 # print(arrayOfNextStates)
 
@@ -339,8 +344,29 @@ print("Original !!!!!!!!")
 #     ai4.pawns_evaluation(gameboard)
 #     print("")
 
-alpha = -math.inf
-beta = math.inf
+# alpha = -math.inf
+# beta = math.inf
+
+# Faire le renvoie de la valeur trouvée !!!!!!!!!!!!!!!!!!!!
+
+# action = ai4.min_max_with_alpha_beta(game._gameboard, game._rules, player1.get_id(), depth=3)
+# print(action)
+
+# if isinstance(action, int):
+#     # Phase de placement
+#     game.place_pawn(action)
+
+# elif isinstance(action, tuple):
+#     # Phase de déplacement
+#     from_element, to_element = action
+#     game.move_pawn(from_element, to_element)
+
+# else:
+#     # Aucun coup disponible
+#     print("L'IA ne possède aucun coup possible.")
+
+
+# print(ai4.min_max_with_alpha_beta(game._gameboard, 3, alpha, beta, True)) #20s
 
 # rows = ai1.get_win_condition_rows(game._gameboard)
 
@@ -369,19 +395,20 @@ beta = math.inf
 
 
 # Pour Calculer le temps d'itération
-repeats = 1
-average_time = 0
-for _ in range(repeats):
-    start_time = time.perf_counter() #Timer Debut
-    print(ai4.min_max_with_alpha_beta(game._gameboard, 3, alpha, beta, True)) #20s
-    # print(ai4.min_max_with_alpha_betaV2(game._gameboard, 5, alpha, beta, True))# 13,7s
-    # print(ai4.min_max_with_alpha_betaV5(game._gameboard, 3, alpha, beta, True))# 13,7s
-    # print(ai4.min_max_with_alpha_betaV3(game._gameboard, 4, alpha, beta, True)) #20,1s
-    # print(ai4.min_max_with_alpha_betaV4(game._gameboard, 4, alpha, beta, True)) #19,54s
-    end_time = time.perf_counter() ##Timer Fin    
-    average_time += end_time - start_time
+# repeats = 5
+# average_time = 0
+# for _ in range(repeats):
+#     start_time = time.perf_counter() #Timer Debut
+#     print(ai4.min_max_with_alpha_beta(game._gameboard, game._rules, player1.get_id(), depth=3)) #29,57s
+#     # print(ai4.min_max_with_alpha_beta(game._gameboard, 3, alpha, beta, True)) #20s
+#     # print(ai4.min_max_with_alpha_betaV2(game._gameboard, 5, alpha, beta, True))# 13,7s
+#     # print(ai4.min_max_with_alpha_betaV5(game._gameboard, 3, alpha, beta, True))# 13,7s
+#     # print(ai4.min_max_with_alpha_betaV3(game._gameboard, 4, alpha, beta, True)) #20,1s
+#     # print(ai4.min_max_with_alpha_betaV4(game._gameboard, 4, alpha, beta, True)) #19,54s
+#     end_time = time.perf_counter() ##Timer Fin    
+#     average_time += end_time - start_time
 
-print(f"Temps total : {average_time:.6f} secondes")
+# print(f"Temps total : {average_time:.6f} secondes")
 
 
 # Sans rien modifier
