@@ -6,6 +6,3 @@ model = Game()
 view = DisplayGame(model)
 Controller = ControlDisplayGame(model, view)
 Controller.run()
-
-
-

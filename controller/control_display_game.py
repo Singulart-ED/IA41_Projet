@@ -1,7 +1,3 @@
-# Méthode synchrone (la plus simple si ton Controller attend un return) : 
-# utiliser self.root.wait_window(frame). Cela met la fonction en pause (tout en laissant l'interface cliquable) 
-# jusqu'à ce que frame.destroy() soit appelé, puis tu peux faire return result.
-
 from model.game import Game
 from model.player import Player
 from model.british_museum import British_museum
@@ -13,9 +9,6 @@ class ControlDisplayGame :
 
 # handle_turn()	Gérer le tour du joueur actuel
 # handle_human_turn()	Récupérer l'action d'un joueur humain
-# handle_ai_turn()	Récupérer l'action d'une IA
-# update_display()	Demander à la View d'actualiser l'affichage
-
 
 
     def __init__(self, model : Game, view : DisplayGame) :
@@ -43,11 +36,11 @@ class ControlDisplayGame :
         # Mettre un delais si IA
         if self.model.playing_player().get_type() != "Humain":
             # self.view.root.after(500, self.play_ai_turn)
-            self.view.root.after(500, self.play_ai_turn)
-        
-        self.view.show_board()
+            self.view.root.after(0, self.play_ai_turn)
 
-        # display.show_message("Test")
+        self.view.show_board()
+        
+
 
     def create_player(self, string) :
 
@@ -65,14 +58,26 @@ class ControlDisplayGame :
 
 
     def handle_click(self, i, j):
+
+        print( i, j)
+
         if self.game_over:
             return
+        print( i, j)
+
+
+        print("NON")
+        print(self.model.playing_player())
+        print(self.model.playing_player().get_type())
 
         # Si ce n'est pas à un humain de jouer, on ignore le clic
-        if self.model.playing_player().get_type() != "Humain":
+        if self.model.playing_player().get_type() != "Human":
             return
+        print("OUI")
 
         clicked_pos = self.model._gameboard.coordinates_to_element(i, j) # Note : convertis en int si ton Game attend un int (ex: i * 5 + j)
+        print( i, j)
+        print(clicked_pos)
 
         # --- PHASE 1 : Placement des 8 pions ---
         if self.model.is_first_phase():
@@ -113,9 +118,12 @@ class ControlDisplayGame :
             return
 
         # Si le prochain joueur est une IA, on programme son tour
-        if self.model.playing_player().get_type() != "Humain":
-            # self.view.root.after(400, self.play_ai_turn)
-            self.view.root.after(100, self.play_ai_turn)
+        if self.model.playing_player().get_type() != "Human":
+            
+            if self.model.playing_player().get_name() == "Min_max":
+                self.view.root.after(0, self.play_ai_turn)
+            else :
+                self.view.root.after(100, self.play_ai_turn)
 
 
     def play_ai_turn(self):

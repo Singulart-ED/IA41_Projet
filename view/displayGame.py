@@ -5,15 +5,7 @@ from model.game import Game
 
 class DisplayGame :
 
-    #  +ask_player_emplacement() : int
-
-
-    # ask_move()	Demander une position de départ et d'arrivée
-    # show_error()	Afficher une erreur
-    # show_winner()	Afficher le gagnant
-
-
-    def __init__(self, model):
+    def __init__(self, model : Game):
 
         self.model = model  # game Object
         self.controller = None
@@ -27,6 +19,7 @@ class DisplayGame :
         self.cases = []  # Pour garder en mémoire les 25 cercles
         self.player1_id = None
         self.player2_id = None
+        self.round = tk.StringVar(value="Tour 1")
         
 
     def set_controller(self, controller):
@@ -42,6 +35,10 @@ class DisplayGame :
 
         frame = tk.Frame(self.root)
         frame.pack(expand=True) 
+
+        label = tk.Label(frame, textvariable=self.round, bg="#04AA6D", fg="white")
+        label.pack(fill="x")
+
 
         # Dimensions du plateau
         TAILLE_CASE = int(self.width / 12)
@@ -124,16 +121,21 @@ class DisplayGame :
                     # On modifie uniquement la couleur du cercle déjà dessiné !
                     self.canvas.itemconfig(self.cases[i][j], fill=couleur)
 
-
+                    newText = "Tour " +  str(self.model.get_number_of_move()) 
+                    self.round.set(newText)
 
     def show_message(self, message) :
+        label = tk.Label(self.root, text=message, font=("Arial", 24), fg="red")
+        label.pack()
+
+    def show_error(self, message) :
         label = tk.Label(self.root, text=message, font=("Arial", 24), fg="red")
         label.pack()
 
 
     def show_winner(self, winner_name) :
         messagebox.showinfo("Victoire", winner_name)
-
+        self.root.destroy()
 
     def ask_who_play(self, booleanPlayer):
         frame = tk.Frame(self.root)
@@ -166,5 +168,19 @@ class DisplayGame :
         return result
 
 
-    # def show(self):
-    #     self.label.config(text=self.size.get())
+    # ask_move()	Demander une position de départ et d'arrivée
+
+
+
+# Version Console ----------------------------------------------
+
+    # def ask_player_emplacement(self) :
+    #     while True:
+    #         userInput = input('Entrez une case entre 1 et 25 : ')
+    #         try:
+    #             value = int(userInput)
+    #             if self._rules.check_if_element_is_valid(value) :
+    #                 break
+    #         except ValueError:
+    #             print("Case non valide")
+    #     return value
