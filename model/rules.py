@@ -1,6 +1,6 @@
-from game_board import GameBoard
 import numpy as np
 
+from model.game_board import GameBoard
 
 class Rules: 
     def __init__(self):

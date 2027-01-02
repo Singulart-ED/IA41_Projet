@@ -2,9 +2,9 @@ import numpy as np
 import math
 import copy
 
-from ai import Ai
-from game_board import GameBoard
-from rules import Rules
+from model.ai import Ai
+from model.game_board import GameBoard
+from model.rules import Rules
 
 
 rules = Rules()

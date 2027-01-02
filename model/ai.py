@@ -1,16 +1,12 @@
 import numpy as np
-from player import Player
-
-
-
-
+from model.player import Player
 
 
 # Pour rules et gameboard pour l'instant j'importe tout mais une fois que j'ai finis
 # il faudra que j'importe seulement les fonctions que j'utilise afin de limiter et éviter les utilisation de fonction que l'ia ne devrais pas avoir accès
 
-from game_board import GameBoard
-from rules import Rules
+from model.game_board import GameBoard
+from model.rules import Rules
 
 
 class Ai:
